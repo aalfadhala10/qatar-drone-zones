@@ -117,6 +117,12 @@ footer{margin-top:28px;border-top:1px solid var(--line);padding-top:14px;font-si
 .spotpin{background:var(--ink);color:var(--sand-0);border:2px solid #fff;border-radius:50%;width:26px;height:26px;display:grid;place-items:center;font:600 12px/1 var(--f-mono);box-shadow:0 1px 4px rgba(0,0,0,.5)}
 .zlabel{background:rgba(20,26,26,.78);color:#fff;border:0;border-radius:6px;padding:2px 8px;font:600 12px var(--f-display);box-shadow:none}
 .zlabel::before{display:none}
+.sunlabel{background:rgba(20,26,26,.82);color:#fff;border:0;border-radius:6px;padding:2px 7px;font:600 11px var(--f-body);box-shadow:none;white-space:nowrap}
+.sunlabel::before{display:none}
+.insta{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:6px 14px;text-decoration:none;color:var(--ink);font-weight:600;font-size:.9rem;background:var(--card)}
+.insta:hover{border-color:var(--gulf)}
+.insta svg{width:18px;height:18px;flex:none}
+.topr{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .townlabel{background:transparent;border:0;box-shadow:none;color:#fff;font:500 11px var(--f-body);text-shadow:0 1px 3px #000,0 0 2px #000;padding:0}
 .townlabel::before{display:none}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
@@ -128,9 +134,12 @@ footer{margin-top:28px;border-top:1px solid var(--line);padding-top:14px;font-si
       <h1 data-t="title"></h1>
       <p class="sub" data-t="subtitle"></p>
     </div>
+    <div class="topr">
+    <a class="insta" id="insta" href="https://www.instagram.com/al.fadala/" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span data-t="insta"></span> <bdi dir="ltr">@al.fadala</bdi></a>
     <div class="lang" role="group" aria-label="Language">
       <button type="button" id="lang-ar" aria-pressed="true">عربي</button>
       <button type="button" id="lang-en" aria-pressed="false">English</button>
+    </div>
     </div>
   </div>
 
@@ -177,6 +186,8 @@ footer{margin-top:28px;border-top:1px solid var(--line);padding-top:14px;font-si
         <span><i style="background:transparent;border:2px dashed var(--zone-out)"></i><span data-t="lgOuter"></span></span>
         <span><i style="background:var(--zone-safe);opacity:.6"></i><span data-t="lgSafe"></span></span>
         <span><i style="background:#2f7df6;border-radius:50%;width:10px"></i><span data-t="lgYou"></span></span>
+        <span><i style="background:#ffb020;height:4px"></i><span data-t="lgSunrise"></span></span>
+        <span><i style="background:#ff5f8a;height:4px"></i><span data-t="lgSunset"></span></span>
       </div>
       <p class="maphint" data-t="mapHint"></p>
     </div>
@@ -232,7 +243,7 @@ const T = {
   gpsBlocked:"المتصفح ما سمح بالموقع هنا. لو فاتح الصفحة داخل Claude، الموقع مقفول — اختر نقطة على الخريطة أو الصق الإحداثيات من قوقل ماب.",
   gpsWait:"جاري تحديد موقعك…",gpsLow:"دقة GPS ضعيفة (± {a} م). اطلع مكان مفتوح وانتظر شوي.",
   tapOn:"اضغط على الخريطة لاختيار نقطة",pasteBad:"ما قدرت أقرا الإحداثيات. مثال: 25.98, 51.25",
-  rulesH:"القواعد باختصار",checkH:"قائمة قبل الطيران",checkReset:"ابدأ من جديد",checkDone:"كل شي جاهز. طيران موفق!",lgOuter:"الحد التقريبي للمنطقة (من خرائط الوزارة)",lgSafe:"المساحة الآمنة (100 م داخل الحد)",lgYou:"موقعك",
+  rulesH:"القواعد باختصار",insta:"تابعني على إنستقرام",lgSunrise:"اتجاه الشروق اليوم",lgSunset:"اتجاه الغروب اليوم",sunNow:"الشمس الحين",checkH:"قائمة قبل الطيران",checkReset:"ابدأ من جديد",checkDone:"كل شي جاهز. طيران موفق!",lgOuter:"الحد التقريبي للمنطقة (من خرائط الوزارة)",lgSafe:"المساحة الآمنة (100 م داخل الحد)",lgYou:"موقعك",
   mapHint:"الحدود منقولة يدوياً من خرائط وزارة الداخلية وممكن تختلف بمئات الأمتار. تأكد دايماً من تطبيق مطراش.",
   shoot:"وش تصوّر",light:"أفضل إضاءة",season:"الموسم",caution:"تنبيه",gmaps:"افتح في قوقل ماب",onmap:"على الخريطة",
   sunrise:"شروق",sunset:"غروب",inSafe:"داخل المساحة الآمنة",nearEdge:"قريب من الحد",outside:"خارج المنطقة",checkSpot:"قريب من الحد أو خارجه — تحقق قبل ما تطير",
@@ -259,7 +270,7 @@ const T = {
   gpsBlocked:"The browser did not allow location here. Inside Claude, location is blocked, so pick a point on the map or paste coordinates from Google Maps.",
   gpsWait:"Finding your location…",gpsLow:"GPS accuracy is low (± {a} m). Move to open ground and wait a moment.",
   tapOn:"Tap the map to pick a point",pasteBad:"Couldn't read those coordinates. Example: 25.98, 51.25",
-  rulesH:"The rules in short",checkH:"Pre-flight checklist",checkReset:"Start over",checkDone:"All set. Have a good flight!",lgOuter:"Approximate zone edge (from the ministry maps)",lgSafe:"Safe area (100 m inside the edge)",lgYou:"You",
+  rulesH:"The rules in short",insta:"Follow on Instagram",lgSunrise:"Sunrise direction today",lgSunset:"Sunset direction today",sunNow:"Sun now",checkH:"Pre-flight checklist",checkReset:"Start over",checkDone:"All set. Have a good flight!",lgOuter:"Approximate zone edge (from the ministry maps)",lgSafe:"Safe area (100 m inside the edge)",lgYou:"You",
   mapHint:"The edges were traced from the Ministry of Interior maps and can be off by a few hundred metres. Always confirm in the Metrash app.",
   shoot:"What to shoot",light:"Best light",season:"Season",caution:"Caution",gmaps:"Open in Google Maps",onmap:"Show on map",
   sunrise:"Sunrise",sunset:"Sunset",inSafe:"Inside the safe area",nearEdge:"Near the edge",outside:"Outside the zone",checkSpot:"Near or outside the edge, check before flying",
@@ -355,13 +366,34 @@ for(const k of ZONE_ORDER){const z=ZONES[k];
 }
 const townLayer=L.layerGroup().addTo(map);
 function drawTowns(){townLayer.clearLayers();for(const tw of TOWNS)L.circleMarker([tw.lat,tw.lon],{radius:2.5,color:"#fff",weight:1,fillColor:"#fff",fillOpacity:1,interactive:false}).bindTooltip(tw[LANG],{permanent:true,direction:"right",offset:[4,0],className:"townlabel"}).addTo(townLayer);}
+/* ---------- sun direction ---------- */
+const INSTA = false;
+const sunLayer=L.layerGroup().addTo(map);
+let sunAt=null;
+function dest(lat,lon,brg,m){const d=m/R,b=brg*Math.PI/180,p1=lat*Math.PI/180,l1=lon*Math.PI/180;
+  const p2=Math.asin(Math.sin(p1)*Math.cos(d)+Math.cos(p1)*Math.sin(d)*Math.cos(b));
+  const l2=l1+Math.atan2(Math.sin(b)*Math.sin(d)*Math.cos(p1),Math.cos(d)-Math.sin(p1)*Math.sin(p2));return [p2*180/Math.PI,l2*180/Math.PI];}
+function sunBearing(date,lat,lon){const p=SunCalc.getPosition(date,lat,lon);return {brg:(p.azimuth*180/Math.PI+180+360)%360,alt:p.altitude};}
+function drawSun(lat,lon){sunAt=[lat,lon];sunLayer.clearLayers();
+  const day=qaDate(Date.now());const st=SunCalc.getTimes(new Date(qaAt(day,12)),lat,lon);
+  const len=Math.max(1200,3500*Math.pow(2,13-map.getZoom()));
+  const items=[[st.sunrise,"#ffb020",t("sunrise")],[st.sunset,"#ff5f8a",t("sunset")]];
+  const now=new Date();const sn=sunBearing(now,lat,lon);
+  for(const [d,col,lab] of items){const b=sunBearing(d,lat,lon).brg;const e=dest(lat,lon,b,len);
+    L.polyline([[lat,lon],e],{color:col,weight:4,opacity:.95,interactive:false}).addTo(sunLayer);
+    L.circleMarker(e,{radius:6,color:"#fff",weight:2,fillColor:col,fillOpacity:1,interactive:false}).addTo(sunLayer)
+     .bindTooltip(`${lab} ${fmtT(d.getTime())} · ${Math.round(b)}°`,{permanent:true,direction:"top",offset:[0,-6],className:"sunlabel"});}
+  if(sn.alt>0){const e=dest(lat,lon,sn.brg,len*.7);L.polyline([[lat,lon],e],{color:"#ffe066",weight:3,dashArray:"4 6",interactive:false}).addTo(sunLayer)
+     .bindTooltip(`${t("sunNow")} · ${Math.round(sn.brg)}°`,{permanent:true,direction:"center",className:"sunlabel"});}
+}
+map.on("zoomend",()=>{if(sunAt)drawSun(sunAt[0],sunAt[1]);});
 const spotMarkers={};
 function drawSpots(){for(const m of Object.values(spotMarkers))m.remove();
   SPOTS.forEach((s,i)=>{const mk=L.marker([s.lat,s.lon],{icon:L.divIcon({className:"",html:`<div class="spotpin">${i+1}</div>`,iconSize:[26,26],iconAnchor:[13,13]}),title:s[LANG].name}).addTo(map);
-    mk.on("click",()=>{const el=document.getElementById("spot-"+s.id);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});});
+    mk.on("click",()=>{drawSun(s.lat,s.lon);const el=document.getElementById("spot-"+s.id);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});});
     spotMarkers[s.id]=mk;});}
 let you=null, youAcc=null;
-function placeYou(){if(!point)return;if(!you){you=L.circleMarker(point,{radius:8,color:"#fff",weight:3,fillColor:"#2f7df6",fillOpacity:1}).addTo(map);youAcc=L.circle(point,{radius:acc||0,color:"#2f7df6",weight:1,fillOpacity:.12,interactive:false}).addTo(map);}else{you.setLatLng(point);youAcc.setLatLng(point);}youAcc.setRadius(src==="gps"?(acc||0):0);}
+function placeYou(){if(!point)return;drawSun(point[0],point[1]);if(!you){you=L.circleMarker(point,{radius:8,color:"#fff",weight:3,fillColor:"#2f7df6",fillOpacity:1}).addTo(map);youAcc=L.circle(point,{radius:acc||0,color:"#2f7df6",weight:1,fillOpacity:.12,interactive:false}).addTo(map);}else{you.setLatLng(point);youAcc.setLatLng(point);}youAcc.setRadius(src==="gps"?(acc||0):0);}
 map.on("click",e=>{point=[e.latlng.lat,e.latlng.lng];src="tap";acc=null;stopGps();placeYou();render();if(tapMode){tapMode=false;$("btn-tap").textContent=t("tap");}});
 
 /* ---------- inputs ---------- */
@@ -404,10 +436,12 @@ function renderContent(){
         <div class="actions"><a class="btn" href="${gm(s.lat,s.lon)}" target="_blank" rel="noopener">${esc(t("gmaps"))}</a><button class="btn" type="button" data-fly="${esc(s.id)}">${esc(t("onmap"))}</button><span class="mono note">${s.lat.toFixed(4)}, ${s.lon.toFixed(4)}</span></div>
         </div></article>`;}).join("")}</section>`;}).join("");
   $("zones").innerHTML=html;
-  document.querySelectorAll("[data-fly]").forEach(b=>b.addEventListener("click",()=>{const s=SPOTS.find(x=>x.id===b.dataset.fly);map.setView([s.lat,s.lon],14);document.getElementById("map").scrollIntoView({behavior:"smooth",block:"center"});}));
+  document.querySelectorAll("[data-fly]").forEach(b=>b.addEventListener("click",()=>{const s=SPOTS.find(x=>x.id===b.dataset.fly);map.setView([s.lat,s.lon],14);drawSun(s.lat,s.lon);document.getElementById("map").scrollIntoView({behavior:"smooth",block:"center"});}));
   $("foot").innerHTML=FOOT[LANG];
   for(const k of ZONE_ORDER)zoneLayers[k+"_label"].setContent(ZONES[k][LANG]);
   drawTowns();drawSpots();renderCheck();
+  $("insta").hidden=!INSTA;
+  if(sunAt)drawSun(sunAt[0],sunAt[1]);
 }
 const FOOT={"ar":"\u003cp>\u003cb>صفحة غير رسمية.\u003c/b> الحدود مرسومة يدوياً من خرائط وزارة الداخلية (\u003ca href=\"https://moi.gov.qa/Drone.pdf\" target=\"_blank\" rel=\"noopener\">moi.gov.qa/Drone.pdf\u003c/a>) ومطابقة مع مواقع قرى معروفة. المرجع الرسمي هو تطبيق مطراش.\u003c/p>\u003cp>الأوقات: \u003ca href=\"https://www.qatar-tribune.com/article/256670/latest-news/qatar-permits-drone-operations-in-designated-areas\" target=\"_blank\" rel=\"noopener\">Qatar Tribune\u003c/a>، \u003ca href=\"https://thepeninsulaqatar.com/article/29/09/2026/interior-ministry-says-unmanned-aerial-vehicles-drones-to-be-permitted-in-designated-areas\" target=\"_blank\" rel=\"noopener\">The Peninsula\u003c/a> (29 سبتمبر 2026). القانون رقم 10 لسنة 2026: \u003ca href=\"https://thepeninsulaqatar.com/article/30/07/2026/civil-aviation-authority-explains-key-provisions-of-new-law-regulating-drones\" target=\"_blank\" rel=\"noopener\">The Peninsula\u003c/a>.\u003c/p>\u003cp>صور الأقمار الصناعية: Esri, Maxar, Earthstar Geographics. الصور: Alex Sergeev عبر Wikimedia Commons، رخصة CC BY-SA 3.0 (\u003ca href=\"https://commons.wikimedia.org/wiki/File:Jebel_Fuwayrit_cliffs.jpg\" target=\"_blank\" rel=\"noopener\">Fuwairit\u003c/a>, \u003ca href=\"https://commons.wikimedia.org/wiki/File:View_of_Al_Ghariyah_from_a_hill.jpg\" target=\"_blank\" rel=\"noopener\">Al Ghariyah\u003c/a>, \u003ca href=\"https://commons.wikimedia.org/wiki/File:A_depression_(rawda)_near_Jebel_Jassasiya_in_northern_Qatar.jpg\" target=\"_blank\" rel=\"noopener\">rawda\u003c/a>, \u003ca href=\"https://commons.wikimedia.org/wiki/File:Ruined_buildings_in_Al_Jemailiya.jpg\" target=\"_blank\" rel=\"noopener\">Al Jemailiya\u003c/a>, \u003ca href=\"https://commons.wikimedia.org/wiki/File:Vegetation_in_Rawdat_Rashed.jpg\" target=\"_blank\" rel=\"noopener\">Rawdat Rashed\u003c/a>, \u003ca href=\"https://commons.wikimedia.org/wiki/File:Limestone_arch_in_Al_Kharrara.jpg\" target=\"_blank\" rel=\"noopener\">Al Kharrara\u003c/a>, \u003ca href=\"https://commons.wikimedia.org/wiki/File:Traina_Sinkhole_north-west_of_Khawr_al_Udayd.jpg\" target=\"_blank\" rel=\"noopener\">Traina\u003c/a>).\u003c/p>\u003cp>آخر تحديث: 29 نوفمبر 2026.\u003c/p>","en":"\u003cp>\u003cb>Unofficial page.\u003c/b> The edges are traced by hand from the Ministry of Interior maps (\u003ca href=\"https://moi.gov.qa/Drone.pdf\" target=\"_blank\" rel=\"noopener\">moi.gov.qa/Drone.pdf\u003c/a>) and checked against known village positions. The Metrash app is the official reference.\u003c/p>\u003cp>Hours: \u003ca href=\"https://www.qatar-tribune.com/article/256670/latest-news/qatar-permits-drone-operations-in-designated-areas\" target=\"_blank\" rel=\"noopener\">Qatar Tribune\u003c/a>, \u003ca href=\"https://thepeninsulaqatar.com/article/29/09/2026/interior-ministry-says-unmanned-aerial-vehicles-drones-to-be-permitted-in-designated-areas\" target=\"_blank\" rel=\"noopener\">The Peninsula\u003c/a> (29 September 2026). Law No. 10 of 2026: \u003ca href=\"https://thepeninsulaqatar.com/article/30/07/2026/civil-aviation-authority-explains-key-provisions-of-new-law-regulating-drones\" target=\"_blank\" rel=\"noopener\">The Peninsula\u003c/a>.\u003c/p>\u003cp>Satellite imagery: Esri, Maxar, Earthstar Geographics. Photos: Alex Sergeev via Wikimedia Commons, CC BY-SA 3.0 (\u003ca href=\"https://commons.wikimedia.org/wiki/File:Jebel_Fuwayrit_cliffs.jpg\" target=\"_blank\" rel=\"noopener\">Fuwairit\u003c/a>, \u003ca href=\"https://commons.wikimedia.org/wiki/File:View_of_Al_Ghariyah_from_a_hill.jpg\" target=\"_blank\" rel=\"noopener\">Al Ghariyah\u003c/a>, \u003ca href=\"https://commons.wikimedia.org/wiki/File:A_depression_(rawda)_near_Jebel_Jassasiya_in_northern_Qatar.jpg\" target=\"_blank\" rel=\"noopener\">rawda\u003c/a>, \u003ca href=\"https://commons.wikimedia.org/wiki/File:Ruined_buildings_in_Al_Jemailiya.jpg\" target=\"_blank\" rel=\"noopener\">Al Jemailiya\u003c/a>, \u003ca href=\"https://commons.wikimedia.org/wiki/File:Vegetation_in_Rawdat_Rashed.jpg\" target=\"_blank\" rel=\"noopener\">Rawdat Rashed\u003c/a>, \u003ca href=\"https://commons.wikimedia.org/wiki/File:Limestone_arch_in_Al_Kharrara.jpg\" target=\"_blank\" rel=\"noopener\">Al Kharrara\u003c/a>, \u003ca href=\"https://commons.wikimedia.org/wiki/File:Traina_Sinkhole_north-west_of_Khawr_al_Udayd.jpg\" target=\"_blank\" rel=\"noopener\">Traina\u003c/a>).\u003c/p>\u003cp>Last updated: 29 November 2026.\u003c/p>"};
 function setLang(l){LANG=l;try{localStorage.setItem("dz-lang",l);}catch(e){}
