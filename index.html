@@ -1,0 +1,383 @@
+<!doctype html><html lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Qatar Drone Zones</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+ .leaflet-pane, .leaflet-tile, .leaflet-marker-icon, .leaflet-marker-shadow, .leaflet-tile-container, .leaflet-pane > svg, .leaflet-pane > canvas, .leaflet-zoom-box, .leaflet-image-layer, .leaflet-layer { position: absolute; left: 0; top: 0; } .leaflet-container { overflow: hidden; } .leaflet-tile, .leaflet-marker-icon, .leaflet-marker-shadow { -webkit-user-select: none; -moz-user-select: none; user-select: none; -webkit-user-drag: none; } .leaflet-tile::selection { background: transparent; } .leaflet-safari .leaflet-tile { image-rendering: -webkit-optimize-contrast; } .leaflet-safari .leaflet-tile-container { width: 1600px; height: 1600px; -webkit-transform-origin: 0 0; } .leaflet-marker-icon, .leaflet-marker-shadow { display: block; } .leaflet-container .leaflet-overlay-pane svg { max-width: none !important; max-height: none !important; } .leaflet-container .leaflet-marker-pane img, .leaflet-container .leaflet-shadow-pane img, .leaflet-container .leaflet-tile-pane img, .leaflet-container img.leaflet-image-layer, .leaflet-container .leaflet-tile { max-width: none !important; max-height: none !important; width: auto; padding: 0; } .leaflet-container img.leaflet-tile { mix-blend-mode: plus-lighter; } .leaflet-container.leaflet-touch-zoom { -ms-touch-action: pan-x pan-y; touch-action: pan-x pan-y; } .leaflet-container.leaflet-touch-drag { -ms-touch-action: pinch-zoom; touch-action: none; touch-action: pinch-zoom; } .leaflet-container.leaflet-touch-drag.leaflet-touch-zoom { -ms-touch-action: none; touch-action: none; } .leaflet-container { -webkit-tap-highlight-color: transparent; } .leaflet-container a { -webkit-tap-highlight-color: rgba(51, 181, 229, 0.4); } .leaflet-tile { filter: inherit; visibility: hidden; } .leaflet-tile-loaded { visibility: inherit; } .leaflet-zoom-box { width: 0; height: 0; -moz-box-sizing: border-box; box-sizing: border-box; z-index: 800; } .leaflet-overlay-pane svg { -moz-user-select: none; } .leaflet-pane { z-index: 400; } .leaflet-tile-pane { z-index: 200; } .leaflet-overlay-pane { z-index: 400; } .leaflet-shadow-pane { z-index: 500; } .leaflet-marker-pane { z-index: 600; } .leaflet-tooltip-pane { z-index: 650; } .leaflet-popup-pane { z-index: 700; } .leaflet-map-pane canvas { z-index: 100; } .leaflet-map-pane svg { z-index: 200; } .leaflet-vml-shape { width: 1px; height: 1px; } .lvml { behavior: url(#default#VML); display: inline-block; position: absolute; } .leaflet-control { position: relative; z-index: 800; pointer-events: visiblePainted; pointer-events: auto; } .leaflet-top, .leaflet-bottom { position: absolute; z-index: 1000; pointer-events: none; } .leaflet-top { top: 0; } .leaflet-right { right: 0; } .leaflet-bottom { bottom: 0; } .leaflet-left { left: 0; } .leaflet-control { float: left; clear: both; } .leaflet-right .leaflet-control { float: right; } .leaflet-top .leaflet-control { margin-top: 10px; } .leaflet-bottom .leaflet-control { margin-bottom: 10px; } .leaflet-left .leaflet-control { margin-left: 10px; } .leaflet-right .leaflet-control { margin-right: 10px; } .leaflet-fade-anim .leaflet-popup { opacity: 0; -webkit-transition: opacity 0.2s linear; -moz-transition: opacity 0.2s linear; transition: opacity 0.2s linear; } .leaflet-fade-anim .leaflet-map-pane .leaflet-popup { opacity: 1; } .leaflet-zoom-animated { -webkit-transform-origin: 0 0; -ms-transform-origin: 0 0; transform-origin: 0 0; } svg.leaflet-zoom-animated { will-change: transform; } .leaflet-zoom-anim .leaflet-zoom-animated { -webkit-transition: -webkit-transform 0.25s cubic-bezier(0,0,0.25,1); -moz-transition: -moz-transform 0.25s cubic-bezier(0,0,0.25,1); transition: transform 0.25s cubic-bezier(0,0,0.25,1); } .leaflet-zoom-anim .leaflet-tile, .leaflet-pan-anim .leaflet-tile { -webkit-transition: none; -moz-transition: none; transition: none; } .leaflet-zoom-anim .leaflet-zoom-hide { visibility: hidden; } .leaflet-interactive { cursor: pointer; } .leaflet-grab { cursor: -webkit-grab; cursor: -moz-grab; cursor: grab; } .leaflet-crosshair, .leaflet-crosshair .leaflet-interactive { cursor: crosshair; } .leaflet-popup-pane, .leaflet-control { cursor: auto; } .leaflet-dragging .leaflet-grab, .leaflet-dragging .leaflet-grab .leaflet-interactive, .leaflet-dragging .leaflet-marker-draggable { cursor: move; cursor: -webkit-grabbing; cursor: -moz-grabbing; cursor: grabbing; } .leaflet-marker-icon, .leaflet-marker-shadow, .leaflet-image-layer, .leaflet-pane > svg path, .leaflet-tile-container { pointer-events: none; } .leaflet-marker-icon.leaflet-interactive, .leaflet-image-layer.leaflet-interactive, .leaflet-pane > svg path.leaflet-interactive, svg.leaflet-image-layer.leaflet-interactive path { pointer-events: visiblePainted; pointer-events: auto; } .leaflet-container { background: #ddd; outline-offset: 1px; } .leaflet-container a { color: #0078A8; } .leaflet-zoom-box { border: 2px dotted #38f; background: rgba(255,255,255,0.5); } .leaflet-container { font-family: "Helvetica Neue", Arial, Helvetica, sans-serif; font-size: 12px; font-size: 0.75rem; line-height: 1.5; } .leaflet-bar { box-shadow: 0 1px 5px rgba(0,0,0,0.65); border-radius: 4px; } .leaflet-bar a { background-color: #fff; border-bottom: 1px solid #ccc; width: 26px; height: 26px; line-height: 26px; display: block; text-align: center; text-decoration: none; color: black; } .leaflet-bar a, .leaflet-control-layers-toggle { background-position: 50% 50%; background-repeat: no-repeat; display: block; } .leaflet-bar a:hover, .leaflet-bar a:focus { background-color: #f4f4f4; } .leaflet-bar a:first-child { border-top-left-radius: 4px; border-top-right-radius: 4px; } .leaflet-bar a:last-child { border-bottom-left-radius: 4px; border-bottom-right-radius: 4px; border-bottom: none; } .leaflet-bar a.leaflet-disabled { cursor: default; background-color: #f4f4f4; color: #bbb; } .leaflet-touch .leaflet-bar a { width: 30px; height: 30px; line-height: 30px; } .leaflet-touch .leaflet-bar a:first-child { border-top-left-radius: 2px; border-top-right-radius: 2px; } .leaflet-touch .leaflet-bar a:last-child { border-bottom-left-radius: 2px; border-bottom-right-radius: 2px; } .leaflet-control-zoom-in, .leaflet-control-zoom-out { font: bold 18px 'Lucida Console', Monaco, monospace; text-indent: 1px; } .leaflet-touch .leaflet-control-zoom-in, .leaflet-touch .leaflet-control-zoom-out { font-size: 22px; } .leaflet-control-layers { box-shadow: 0 1px 5px rgba(0,0,0,0.4); background: #fff; border-radius: 5px; } .leaflet-touch .leaflet-control-layers-toggle { width: 44px; height: 44px; } .leaflet-control-layers .leaflet-control-layers-list, .leaflet-control-layers-expanded .leaflet-control-layers-toggle { display: none; } .leaflet-control-layers-expanded .leaflet-control-layers-list { display: block; position: relative; } .leaflet-control-layers-expanded { padding: 6px 10px 6px 6px; color: #333; background: #fff; } .leaflet-control-layers-scrollbar { overflow-y: scroll; overflow-x: hidden; padding-right: 5px; } .leaflet-control-layers-selector { margin-top: 2px; position: relative; top: 1px; } .leaflet-control-layers label { display: block; font-size: 13px; font-size: 1.08333em; } .leaflet-control-layers-separator { height: 0; border-top: 1px solid #ddd; margin: 5px -10px 5px -6px; } .leaflet-container .leaflet-control-attribution { background: #fff; background: rgba(255, 255, 255, 0.8); margin: 0; } .leaflet-control-attribution, .leaflet-control-scale-line { padding: 0 5px; color: #333; line-height: 1.4; } .leaflet-control-attribution a { text-decoration: none; } .leaflet-control-attribution a:hover, .leaflet-control-attribution a:focus { text-decoration: underline; } .leaflet-attribution-flag { display: inline !important; vertical-align: baseline !important; width: 1em; height: 0.6669em; } .leaflet-left .leaflet-control-scale { margin-left: 5px; } .leaflet-bottom .leaflet-control-scale { margin-bottom: 5px; } .leaflet-control-scale-line { border: 2px solid #777; border-top: none; line-height: 1.1; padding: 2px 5px 1px; white-space: nowrap; -moz-box-sizing: border-box; box-sizing: border-box; background: rgba(255, 255, 255, 0.8); text-shadow: 1px 1px #fff; } .leaflet-control-scale-line:not(:first-child) { border-top: 2px solid #777; border-bottom: none; margin-top: -2px; } .leaflet-control-scale-line:not(:first-child):not(:last-child) { border-bottom: 2px solid #777; } .leaflet-touch .leaflet-control-attribution, .leaflet-touch .leaflet-control-layers, .leaflet-touch .leaflet-bar { box-shadow: none; } .leaflet-touch .leaflet-control-layers, .leaflet-touch .leaflet-bar { border: 2px solid rgba(0,0,0,0.2); background-clip: padding-box; } .leaflet-popup { position: absolute; text-align: center; margin-bottom: 20px; } .leaflet-popup-content-wrapper { padding: 1px; text-align: left; border-radius: 12px; } .leaflet-popup-content { margin: 13px 24px 13px 20px; line-height: 1.3; font-size: 13px; font-size: 1.08333em; min-height: 1px; } .leaflet-popup-content p { margin: 17px 0; margin: 1.3em 0; } .leaflet-popup-tip-container { width: 40px; height: 20px; position: absolute; left: 50%; margin-top: -1px; margin-left: -20px; overflow: hidden; pointer-events: none; } .leaflet-popup-tip { width: 17px; height: 17px; padding: 1px; margin: -10px auto 0; pointer-events: auto; -webkit-transform: rotate(45deg); -moz-transform: rotate(45deg); -ms-transform: rotate(45deg); transform: rotate(45deg); } .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: white; color: #333; box-shadow: 0 3px 14px rgba(0,0,0,0.4); } .leaflet-container a.leaflet-popup-close-button { position: absolute; top: 0; right: 0; border: none; text-align: center; width: 24px; height: 24px; font: 16px/24px Tahoma, Verdana, sans-serif; color: #757575; text-decoration: none; background: transparent; } .leaflet-container a.leaflet-popup-close-button:hover, .leaflet-container a.leaflet-popup-close-button:focus { color: #585858; } .leaflet-popup-scrolled { overflow: auto; } .leaflet-oldie .leaflet-popup-content-wrapper { -ms-zoom: 1; } .leaflet-oldie .leaflet-popup-tip { width: 24px; margin: 0 auto; -ms-filter: "progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678)"; filter: progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678); } .leaflet-oldie .leaflet-control-zoom, .leaflet-oldie .leaflet-control-layers, .leaflet-oldie .leaflet-popup-content-wrapper, .leaflet-oldie .leaflet-popup-tip { border: 1px solid #999; } .leaflet-div-icon { background: #fff; border: 1px solid #666; } .leaflet-tooltip { position: absolute; padding: 6px; background-color: #fff; border: 1px solid #fff; border-radius: 3px; color: #222; white-space: nowrap; -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; pointer-events: none; box-shadow: 0 1px 3px rgba(0,0,0,0.4); } .leaflet-tooltip.leaflet-interactive { cursor: pointer; pointer-events: auto; } .leaflet-tooltip-top:before, .leaflet-tooltip-bottom:before, .leaflet-tooltip-left:before, .leaflet-tooltip-right:before { position: absolute; pointer-events: none; border: 6px solid transparent; background: transparent; content: ""; } .leaflet-tooltip-bottom { margin-top: 6px; } .leaflet-tooltip-top { margin-top: -6px; } .leaflet-tooltip-bottom:before, .leaflet-tooltip-top:before { left: 50%; margin-left: -6px; } .leaflet-tooltip-top:before { bottom: 0; margin-bottom: -12px; border-top-color: #fff; } .leaflet-tooltip-bottom:before { top: 0; margin-top: -12px; margin-left: -6px; border-bottom-color: #fff; } .leaflet-tooltip-left { margin-left: -6px; } .leaflet-tooltip-right { margin-left: 6px; } .leaflet-tooltip-left:before, .leaflet-tooltip-right:before { top: 50%; margin-top: -6px; } .leaflet-tooltip-left:before { right: 0; margin-right: -12px; border-left-color: #fff; } .leaflet-tooltip-right:before { left: 0; margin-left: -12px; border-right-color: #fff; } @media print { .leaflet-control { -webkit-print-color-adjust: exact; print-color-adjust: exact; } } 
+/* Layout: field-guide split. Verdict + spot list in a reading column, satellite map beside it (stacked on phones). */
+:root{
+  --sand-0:#f6f1e7; --sand-1:#ece3d2; --sand-2:#d9ccb3; --ink:#1f2a2c; --ink-2:#55605f;
+  --gulf:#0e6e72; --gulf-ink:#ffffff; --line:#cdbfa5; --card:#fffdf8;
+  --ok:#1f7a45; --ok-bg:#e3f2e8; --warn:#9a5b00; --warn-bg:#fbeccd; --bad:#b3261e; --bad-bg:#f8dfdc;
+  --zone-out:#e0442f; --zone-safe:#2fbf6b;
+  --f-display:"Readex Pro","IBM Plex Sans Arabic",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans Arabic","Readex Pro",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --sand-0:#141a1a; --sand-1:#1c2423; --sand-2:#2c3634; --ink:#ece6da; --ink-2:#a9a89f;
+  --gulf:#3fb3b0; --gulf-ink:#0b1414; --line:#334140; --card:#18201f;
+  --ok:#6fd49a; --ok-bg:#16301f; --warn:#f0b64e; --warn-bg:#33260c; --bad:#ff8a7e; --bad-bg:#3a1714;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --sand-0:#141a1a; --sand-1:#1c2423; --sand-2:#2c3634; --ink:#ece6da; --ink-2:#a9a89f;
+  --gulf:#3fb3b0; --gulf-ink:#0b1414; --line:#334140; --card:#18201f;
+  --ok:#6fd49a; --ok-bg:#16301f; --warn:#f0b64e; --warn-bg:#33260c; --bad:#ff8a7e; --bad-bg:#3a1714;
+  color-scheme:dark}
+*{box-sizing:border-box}
+html,body{background:var(--sand-0);color:var(--ink)}
+body{font-family:var(--f-body);font-size:15px;line-height:1.6}
+.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px 40px;max-width:1400px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.25;margin:0}
+h1{font-size:clamp(1.5rem,4vw,2.1rem);font-weight:700}
+h2{font-size:1.25rem;font-weight:600}
+h3{font-size:1.05rem;font-weight:600}
+p{margin:0}
+a{color:var(--gulf)}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gulf);outline-offset:2px}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;padding-block:4px 14px;border-bottom:1px solid var(--line)}
+.top .sub{color:var(--ink-2);max-width:60ch;margin-top:4px}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;flex:none}
+.lang button{border:0;background:transparent;padding:6px 14px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--sand-0)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:16px}
+@media (min-width:980px){.grid{grid-template-columns:minmax(0,440px) minmax(0,1fr)}.mapcol{position:sticky;top:12px;align-self:start}}
+.mapcol{min-width:0}
+@media (max-width:979px){.col.main{display:contents}#verdict{order:1}.mapcol{order:2}.rules{order:3}#zones{order:4}}
+#map{height:min(68vh,640px);min-height:360px;border-radius:14px;border:1px solid var(--line);background:#0f2a33}
+@media (min-width:980px){#map{height:calc(100vh - 40px);max-height:none}}
+.leaflet-container{direction:ltr;font-family:var(--f-body)}
+.maphint{font-size:.85rem;color:var(--ink-2);margin-top:6px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.85rem;margin-top:6px;color:var(--ink-2)}
+.legend i{display:inline-block;width:18px;height:10px;border-radius:2px;vertical-align:middle;margin-inline-end:6px}
+.col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.verdict{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.verdict .head{display:flex;gap:12px;align-items:center}
+.dot{width:14px;height:14px;border-radius:50%;flex:none;background:var(--ink-2)}
+.verdict[data-s="ok"] .dot{background:var(--ok)} .verdict[data-s="warn"] .dot{background:var(--warn)} .verdict[data-s="bad"] .dot{background:var(--bad)}
+.verdict .big{font-family:var(--f-display);font-size:1.3rem;font-weight:600}
+.rows{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;padding:10px 12px;border-radius:12px;background:var(--sand-1)}
+.row[data-s="ok"]{background:var(--ok-bg)} .row[data-s="warn"]{background:var(--warn-bg)} .row[data-s="bad"]{background:var(--bad-bg)}
+.pill{font-size:.72rem;letter-spacing:.04em;font-weight:600;padding:2px 8px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.row[data-s="ok"] .pill{color:var(--ok)} .row[data-s="warn"] .pill{color:var(--warn)} .row[data-s="bad"] .pill{color:var(--bad)} .row[data-s="idle"] .pill{color:var(--ink-2)}
+.row .t{font-weight:600}
+.row .d{color:var(--ink-2);font-size:.9rem}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 14px;cursor:pointer;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:6px;font-size:.92rem}
+.btn.primary{background:var(--gulf);border-color:var(--gulf);color:var(--gulf-ink);font-weight:600}
+.btn:hover{border-color:var(--gulf)}
+.paste{display:flex;gap:8px}
+.paste input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card)}
+.note{font-size:.85rem;color:var(--ink-2)}
+.alt{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.alt input{width:90px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--card)}
+.rules{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:10px}
+.rules ul{margin:0;padding-inline-start:20px;display:grid;gap:6px}
+.zone{display:grid;gap:10px}
+.zone>header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:2px solid var(--ink);padding-bottom:4px}
+.zone>header .km{font-family:var(--f-mono);font-size:.85rem;color:var(--ink-2)}
+.zone .zdesc{color:var(--ink-2);font-size:.92rem}
+.spot{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:grid}
+.spot figure{margin:0;position:relative;aspect-ratio:16/9;max-width:100%;background:var(--sand-2)}
+.spot figure img{width:100%;height:100%;object-fit:cover;display:block}
+.spot figcaption{position:absolute;inset:auto 0 0 0;font-size:.68rem;padding:3px 8px;background:rgba(0,0,0,.55);color:#fff;direction:ltr;text-align:left}
+.spot figcaption a{color:#fff}
+.spot .body{padding:12px 14px;display:grid;gap:8px;min-width:0}
+.spot .ttl{display:flex;gap:10px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+.num{font-family:var(--f-mono);font-weight:500;font-size:.8rem;background:var(--ink);color:var(--sand-0);border-radius:6px;padding:1px 7px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:.75rem;padding:2px 8px;border-radius:999px;background:var(--sand-1);border:1px solid var(--line)}
+.tag.sr{background:#fde7c8;color:#6b3d00;border-color:#f1c98c} .tag.ss{background:#f9d6cc;color:#6d2311;border-color:#ecab98}
+.tag.st-ok{color:var(--ok)} .tag.st-warn{color:var(--warn)} .tag.st-bad{color:var(--bad)}
+dl.kv{margin:0;display:grid;gap:6px}
+dl.kv div{display:grid;gap:0}
+dl.kv dt{font-size:.75rem;letter-spacing:.04em;color:var(--ink-2);font-weight:600}
+dl.kv dd{margin:0}
+.caution{border-inline-start:3px solid var(--warn);padding-inline-start:10px}
+footer{margin-top:28px;border-top:1px solid var(--line);padding-top:14px;font-size:.82rem;color:var(--ink-2);display:grid;gap:6px}
+.spotpin{background:var(--ink);color:var(--sand-0);border:2px solid #fff;border-radius:50%;width:26px;height:26px;display:grid;place-items:center;font:600 12px/1 var(--f-mono);box-shadow:0 1px 4px rgba(0,0,0,.5)}
+.zlabel{background:rgba(20,26,26,.78);color:#fff;border:0;border-radius:6px;padding:2px 8px;font:600 12px var(--f-display);box-shadow:none}
+.zlabel::before{display:none}
+.townlabel{background:transparent;border:0;box-shadow:none;color:#fff;font:500 11px var(--f-body);text-shadow:0 1px 3px #000,0 0 2px #000;padding:0}
+.townlabel::before{display:none}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="wrap" id="app" dir="rtl" lang="ar">
+  <div class="top">
+    <div>
+      <h1 data-t="title"></h1>
+      <p class="sub" data-t="subtitle"></p>
+    </div>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" id="lang-ar" aria-pressed="true">عربي</button>
+      <button type="button" id="lang-en" aria-pressed="false">English</button>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="col main">
+      <section class="verdict" id="verdict" data-s="idle" aria-live="polite">
+        <div class="head"><span class="dot"></span><div><div class="big" id="v-big"></div><div class="note" id="v-src"></div></div></div>
+        <div class="rows">
+          <div class="row" id="r-place" data-s="idle"><span class="pill" id="r-place-pill"></span><div><div class="t" id="r-place-t"></div><div class="d" id="r-place-d"></div></div></div>
+          <div class="row" id="r-time" data-s="idle"><span class="pill" id="r-time-pill"></span><div><div class="t" id="r-time-t"></div><div class="d" id="r-time-d"></div></div></div>
+          <div class="row" id="r-alt" data-s="idle"><span class="pill" id="r-alt-pill"></span><div><div class="t" id="r-alt-t"></div><div class="d" id="r-alt-d"></div>
+            <div class="alt" style="margin-top:6px"><label for="alt-in" data-t="altLabel"></label><input id="alt-in" type="number" inputmode="numeric" min="0" max="500" step="5" value="90"><span data-t="m"></span></div></div></div>
+        </div>
+        <div class="actions">
+          <button class="btn primary" type="button" id="btn-gps" data-t="gps"></button>
+          <button class="btn" type="button" id="btn-tap" data-t="tap"></button>
+        </div>
+        <form class="paste" id="paste-form" autocomplete="off">
+          <input id="paste-in" type="text" data-tp="pastePh" aria-label="Coordinates">
+          <button class="btn" type="submit" data-t="check"></button>
+        </form>
+        <p class="note" id="gps-note" hidden></p>
+      </section>
+
+      <section class="rules">
+        <h2 data-t="rulesH"></h2>
+        <ul id="rules-list"></ul>
+      </section>
+
+      <div id="zones" class="col"></div>
+    </div>
+
+    <div class="mapcol">
+      <div id="map" role="application" aria-label="Map"></div>
+      <div class="legend">
+        <span><i style="background:transparent;border:2px dashed var(--zone-out)"></i><span data-t="lgOuter"></span></span>
+        <span><i style="background:var(--zone-safe);opacity:.6"></i><span data-t="lgSafe"></span></span>
+        <span><i style="background:#2f7df6;border-radius:50%;width:10px"></i><span data-t="lgYou"></span></span>
+      </div>
+      <p class="maphint" data-t="mapHint"></p>
+    </div>
+  </div>
+
+  <footer id="foot"></footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/suncalc@1.9.0/suncalc.js"></script>
+<script>
+const ZONES = {"north":{"ar":"المنطقة الشمالية","en":"North zone","official_km2":359,"traced_km2":355,"safe_km2":347,"outer":[[26.06356,51.13694],[26.08345,51.15524],[26.09087,51.15677],[26.11984,51.18635],[26.12692,51.20465],[26.12591,51.2077],[26.1158,51.21868],[26.11344,51.22417],[26.10232,51.23881],[26.09761,51.24949],[26.09424,51.25284],[26.0821,51.29036],[26.07401,51.30469],[26.06053,51.31994],[26.05244,51.32482],[26.04941,51.32848],[26.05008,51.33367],[26.06795,51.34618],[26.07267,51.35533],[26.07267,51.35868],[26.06929,51.36112],[26.0666,51.36112],[26.06188,51.35716],[26.05649,51.35624],[26.04907,51.3596],[26.02682,51.37973],[26.0194,51.38339],[26.014,51.39467],[26.00894,51.39925],[25.98837,51.39833],[25.97117,51.40047],[25.96307,51.40413],[25.96003,51.40047],[25.95733,51.13816],[25.96003,51.13603],[26.06356,51.13694]],"safe":[[[26.06323,51.13794],[26.08305,51.15618],[26.09044,51.1577],[26.11909,51.18694],[26.12595,51.20468],[26.12513,51.20715],[26.11506,51.21809],[26.11268,51.22363],[26.10156,51.23826],[26.09687,51.24888],[26.09346,51.25227],[26.08129,51.28992],[26.0733,51.30407],[26.05998,51.31914],[26.05188,51.32403],[26.04845,51.32816],[26.04925,51.33427],[26.06727,51.34689],[26.07176,51.35559],[26.07176,51.35814],[26.06903,51.36012],[26.0669,51.36012],[26.06224,51.35621],[26.05637,51.35521],[26.0486,51.35873],[26.02634,51.37887],[26.01874,51.38261],[26.01329,51.39402],[26.00864,51.39823],[25.98834,51.39733],[25.97094,51.39949],[25.96331,51.40294],[25.96093,51.40007],[25.95824,51.13867],[25.96032,51.13703],[26.06323,51.13794]]]},"west1":{"ar":"المنطقة الغربية الأولى","en":"West zone 1","official_km2":321,"traced_km2":318,"safe_km2":310,"outer":[[25.78344,51.1271],[25.78092,51.13096],[25.73185,51.1677],[25.62171,51.24079],[25.61341,51.23963],[25.54944,51.21874],[25.50714,51.21062],[25.51004,51.20366],[25.52124,51.19748],[25.53968,51.18007],[25.53968,51.17737],[25.54221,51.17698],[25.55631,51.14836],[25.61557,51.08727],[25.61882,51.07798],[25.63544,51.07682],[25.64881,51.05401],[25.66686,51.03854],[25.68058,51.03081],[25.68564,51.02539],[25.68744,51.02539],[25.78344,51.1271]],"safe":[[[25.78225,51.12722],[25.78028,51.13024],[25.73136,51.16686],[25.62152,51.23976],[25.61359,51.23865],[25.54965,51.21777],[25.50845,51.20987],[25.51072,51.2044],[25.52175,51.19831],[25.54059,51.18053],[25.54059,51.17823],[25.54279,51.1779],[25.55703,51.14898],[25.61634,51.08784],[25.61946,51.07894],[25.63595,51.07779],[25.64948,51.05469],[25.66735,51.03939],[25.68112,51.03163],[25.686,51.02639],[25.68708,51.02639],[25.78225,51.12722]]]},"west2":{"ar":"المنطقة الغربية الثانية","en":"West zone 2","official_km2":244,"traced_km2":244,"safe_km2":236,"outer":[[25.43313,51.12522],[25.43237,51.1269],[25.3259,51.13447],[25.32552,51.13868],[25.33617,51.18367],[25.22467,51.219],[25.2102,51.2211],[25.18278,51.11512],[25.17288,51.08989],[25.42895,51.07643],[25.43313,51.12522]],"safe":[[[25.43221,51.12503],[25.4318,51.12594],[25.32508,51.13353],[25.32461,51.13875],[25.33508,51.18299],[25.22448,51.21803],[25.21085,51.22001],[25.18363,51.11479],[25.17422,51.09081],[25.42813,51.07747],[25.43221,51.12503]]]},"south":{"ar":"المنطقة الجنوبية","en":"South zone","official_km2":1000,"traced_km2":1028,"safe_km2":1015,"outer":[[24.98213,51.45397],[24.95295,51.4524],[24.67228,51.39432],[24.67585,51.0647],[24.70009,51.06941],[24.75926,51.06784],[24.8127,51.05685],[24.89103,51.16202],[24.91595,51.18792],[24.96149,51.29622],[24.97359,51.31977],[24.98284,51.32918],[24.98213,51.45397]],"safe":[[[24.98123,51.45293],[24.95306,51.45142],[24.67319,51.39351],[24.67674,51.06588],[24.70002,51.0704],[24.75935,51.06882],[24.81234,51.05793],[24.89037,51.16269],[24.9152,51.1885],[24.96069,51.29667],[24.97287,51.32039],[24.98193,51.32961],[24.98123,51.45293]]]}};
+const IMAGERY = {"qatar":{"file":"img/qatar.jpg","bounds":[[24.20688962239802,50.625],[26.431228064506435,52.03125]]},"north":{"file":"img/north.jpg","bounds":[[25.918526162075153,51.064453125],[26.194876675795218,51.4599609375]]},"west1":{"file":"img/west1.jpg","bounds":[[25.44327461230575,50.9765625],[25.839449402063185,51.2841796875]]},"west2":{"file":"img/west2.jpg","bounds":[[25.125392611512016,51.0205078125],[25.482951175355314,51.2841796875]]},"south":{"file":"img/south.jpg","bounds":[[24.60706913770969,51.0205078125],[25.04579224030344,51.50390625]]}};
+const SPOTS = [{"id":"fuwairit","zone":"north","lat":26.0217,"lon":51.3669,"sunrise":true,"sunset":true,"img":"img/spots/fuwairit.jpg","credit":"Alex Sergeev, CC BY-SA 3.0, Wikimedia Commons","ar":{"name":"جبل فويرط والساحل","shoot":"حافة صخرية على البحر طولها 2.5 كم وارتفاعها لين 18 م، ألسنة رملية وبحيرات مد وجزر، وسبخة وروض لداخل. القرم بعيد شوي في البحر.","light":"الشروق أحلى: الساحل يطالع الشرق والشمس تطلع من البحر وتنعكس على البحيرات. العصر الصخور تصير ظل (سلويت).","season":"بالشتا: أسراب نوارس وخرشنات على الرملة وقت الجزر. من أبريل لين يوليو الشاطئ يتسكّر لتعشيش سلاحف منقار الصقر.","caution":"البحر نفسه خارج المنطقة، صوّر الساحل وانت فوق اليابسة. لا تطير فوق الشاطئ وقت التعشيش ولا واطي فوق الطيور. فيه منتجع ولاعبين كايت قريب، ونقوش صخرية أثرية على الحافة."},"en":{"name":"Jebel Fuwairit and the coast","shoot":"A 2.5 km rocky ridge on the sea, up to 18 m high, with sandspits, tidal lagoons, and sabkha and rawdas inland. Mangroves sit a little offshore.","light":"Best at sunrise: the coast faces east, so the sun comes up over the sea and lights the lagoons. In the afternoon the ridge turns to silhouette.","season":"Winter: flocks of gulls and terns on the sandbar at low tide. The beach closes from April to July for hawksbill turtle nesting.","caution":"The sea is outside the zone, so film the coast from over land. Don't fly over the beach in nesting season or low over birds. A resort and kitesurfers are nearby, and the ridge has ancient rock carvings."}},{"id":"ghariyah","zone":"north","lat":26.0578,"lon":51.3508,"sunrise":true,"sunset":false,"img":"img/spots/ghariyah.jpg","credit":"Alex Sergeev, CC BY-SA 3.0, Wikimedia Commons","ar":{"name":"الغارية","shoot":"قرية مهجورة: بيوت حجر، مدرسة قديمة، منارة على الشاطئ، وتلال واطية فيها كهوف صغيرة ونقوش صخرية.","light":"الشروق، لأن الساحل يطالع الشرق.","season":"موسم كشتات بالشتا والإجازات زحمة. سلاحف قليلة تعشش أواخر الربيع.","caution":"على حد المنطقة تقريباً، ومكان القرية يختلف بين المصادر حوالي 2 كم، فتأكد من مطراش. فيه فلل خاصة ومخيمات، والآثار لا تلمسها."},"en":{"name":"Al Ghariyah","shoot":"An abandoned village: stone houses, an old school, a lighthouse on the beach, and low hills with small caves and rock carvings.","light":"Sunrise, since the coast faces east.","season":"A busy winter camping beach, crowded on weekends. A few turtles nest here in late spring.","caution":"This is close to the zone edge, and sources place the village up to 2 km apart, so confirm in Metrash. There are private villas and camps, and the ruins are heritage."}},{"id":"ainsinan","zone":"north","lat":26.0167,"lon":51.3333,"sunrise":true,"sunset":true,"img":null,"credit":"","ar":{"name":"عين سنان","shoot":"مسجد من 1940 رممته متاحف قطر، موقع بئر وحصن قديم، ومزارع وسهل مفتوح حوله.","light":"الشروق والغروب، بس ما فيه ماي للانعكاس.","season":"","caution":"قرية مسكونة: لا تطير فوق البيوت والناس. المسجد موقع تراثي. الإحداثيات تقريبية."},"en":{"name":"Ain Sinan","shoot":"A 1940 mosque restored by Qatar Museums, an old well and fort site, and farms on the open plain around it.","light":"Sunrise and sunset; there's no water for reflections.","season":"","caution":"People live here, so don't fly over houses or people. The mosque is a heritage site. The coordinates are approximate."}},{"id":"ummalkilab","zone":"north","lat":26.0333,"lon":51.2,"sunrise":true,"sunset":true,"img":"img/spots/rawda.jpg","credit":"Alex Sergeev, CC BY-SA 3.0, Wikimedia Commons","ar":{"name":"روضة أم الكلاب","imgnote":"صورة توضيحية لروضة في الشمال، مو نفس المكان","shoot":"منخفض يتجمع فيه المطر، نباتات ومزارع وخزانات قديمة محفورة، وموقع من العصر العباسي على طرف الروضة.","light":"الشروق والغروب. بعد المطر الماي في الروضة يعكس السما.","season":"تخضّر عادة من ديسمبر لين مارس بعد الأمطار.","caution":"المزارع خاصة. وزارة البيئة سيّجت أكثر من 70 روضة وتراقبها بالدرون، فلا تدخلها بالسيارة. لا تقرب من الموقع الأثري. الإحداثيات تقريبية."},"en":{"name":"Umm Al Kilab rawda","imgnote":"Example of a northern rawda, not this exact place","shoot":"A depression where rain collects, with plants, farms, old dug reservoirs, and an Abbasid-era site on its edge.","light":"Sunrise and sunset. After rain, standing water reflects the sky.","season":"Usually green from December to March after rain.","caution":"The farms are private. The environment ministry has fenced more than 70 rawdas and watches them by drone, so don't drive in. Keep off the archaeological site. The coordinates are approximate."}},{"id":"jemailiya","zone":"west1","lat":25.6208,"lon":51.0819,"sunrise":true,"sunset":true,"img":"img/spots/jemailiya.jpg","credit":"Alex Sergeev, CC BY-SA 3.0, Wikimedia Commons","ar":{"name":"الجميلية القديمة","shoot":"خرايب القرية القديمة ومسجد بطي شوطة، ونخيل ومزارع. جنوب شرق القرية تلال 41–49 م من أعلى نقاط المنطقة.","light":"الشروق والغروب: الخرايب والتلال تعطي ظلال طويلة.","season":"","caution":"قريبة من حد المنطقة (حوالي 350 م)، تأكد من مطراش. فيه محطة ضخ مياه، والمزارع خاصة."},"en":{"name":"Old Al Jemailiya","shoot":"The ruins of the old village and the Butti Shota Mosque, palms and farms. South-east of the village are 41–49 m hills, among the highest in the area.","light":"Sunrise and sunset: the ruins and hills throw long shadows.","season":"","caution":"About 350 m from the zone edge, so confirm in Metrash. There is a water pumping station, and the farms are private."}},{"id":"utouriya","zone":"west1","lat":25.5383,"lon":51.1997,"sunrise":true,"sunset":true,"img":null,"credit":"","ar":{"name":"سهل العطورية","shoot":"سهل مفتوح واسع غرب طريق العطورية–الشحانية، يصلح للقطات الواسعة وقطعان البوش.","light":"الشروق والغروب، والشمس الواطية تطوّل ظلال البوش.","season":"","caution":"النقطة تقريبية، 1.4 كم داخل الحد. قرية العطورية نفسها على الحد. فيه منشأة نفط قديمة قريبة، لا تطير فوقها."},"en":{"name":"Al Utouriya plain","shoot":"A wide open plain west of the Al Utouriya–Al Shahaniya road, good for wide shots and camel herds.","light":"Sunrise and sunset; low sun stretches the camels' shadows.","season":"","caution":"The pin is approximate, 1.4 km inside the edge. Al Utouriya village itself sits on the edge. An old oil installation is nearby, so don't fly over it."}},{"id":"ummtaqa","zone":"west2","lat":25.3,"lon":51.0833,"sunrise":true,"sunset":true,"img":null,"credit":"","ar":{"name":"أم طاقة","shoot":"الاسم معناه إن المكان محاط بتلال من كل الجهات، يعني وعاء طبيعي يبين حلو من فوق.","light":"الشروق والغروب.","season":"","caution":"الإحداثيات تقريبية جداً وعلى الحد الغربي للمنطقة. موقع أثري من العصر الحجري القديم."},"en":{"name":"Umm Taqa","shoot":"The name means the place is ringed by hills, a natural bowl that reads well from above.","light":"Sunrise and sunset.","season":"","caution":"The coordinates are very approximate and on the zone's west edge. It is a Palaeolithic archaeological site."}},{"id":"rawdatrashed","zone":"west2","lat":25.2368,"lon":51.2051,"sunrise":true,"sunset":true,"img":"img/spots/rawdatrashed.jpg","credit":"Alex Sergeev, CC BY-SA 3.0, Wikimedia Commons","ar":{"name":"روضة راشد","shoot":"روضة ونباتات، مسجد قديم من 1948 منارته حوالي 13 م، وروضة الغافات: 7–8 شجرات غاف عمرها فوق 100 سنة.","light":"الشروق والغروب.","season":"تخضّر عادة من ديسمبر لين مارس بعد المطر.","caution":"الموقع مأخوذ من اسم القرية على خريطة الوزارة وتقريبي، وقريب من الحد. شجر الغاف مسيّج للحماية، فلا تطير واطي فوقه. فيه خزان ماي ومكب مخلفات بناء قريب."},"en":{"name":"Rawdat Rashed","shoot":"A rawda with plants, a 1948 mosque with a 13 m minaret, and Rawdat Al Ghafat: 7–8 ghaf trees over 100 years old.","light":"Sunrise and sunset.","season":"Usually green from December to March after rain.","caution":"The pin comes from the village label on the ministry map, so it's approximate, and it's close to the edge. The ghaf trees are fenced for protection, so don't fly low over them. A water reservoir and a construction-waste site are nearby."}},{"id":"kharrara","zone":"south","lat":24.8845,"lon":51.1888,"sunrise":true,"sunset":true,"img":"img/spots/kharrara.jpg","credit":"Alex Sergeev, CC BY-SA 3.0, Wikimedia Commons","ar":{"name":"تلال الخرارة والقوس الصخري","shoot":"تلال كلسية فوق 60 م، حواف وجروف، قوس صخري طبيعي، وحمادة وكثبان.","light":"الشروق والغروب: الشمس الواطية تبرز تفاصيل الصخر.","season":"بعد الأمطار يبين جريان الماي على الأرض.","caution":"القرية نفسها على حد المنطقة. النقطة 2.5 كم داخل الحد وتقريبية، ومكان القوس بالضبط مو معروف. فيه شركة تستخرج رمل، وبوش وغنم ترعى، ومرحلة رالي تبدأ من هنا."},"en":{"name":"Al Kharrara hills and rock arch","shoot":"Limestone hills over 60 m, escarpments, a natural rock arch, rocky plain and dunes.","light":"Sunrise and sunset: low sun brings out the rock texture.","season":"After rain you can see water running across the ground.","caution":"The village sits on the zone edge. The pin is 2.5 km inside and approximate, and the arch's exact position isn't known. There's sand quarrying, grazing camels and goats, and a rally stage starts here."}},{"id":"shaqra","zone":"south","lat":24.8167,"lon":51.3667,"sunrise":true,"sunset":true,"img":null,"credit":"","ar":{"name":"الشقراء","shoot":"صحراء مفتوحة وسبخة، وخطوط السبخة وألوانها تبين حلوة من فوق.","light":"الشروق والغروب.","season":"","caution":"موقع أثري من العصر الحجري الحديث (حوالي 6000 ق.م) وقبر في السبخة. الإحداثيات تقريبية."},"en":{"name":"Ash Shaqra","shoot":"Open desert and sabkha; the sabkha's lines and colours look good from above.","light":"Sunrise and sunset.","season":"","caution":"A Neolithic site (about 6000 BC) with a grave in the sabkha. The coordinates are approximate."}},{"id":"traina","zone":"south","lat":24.7589,"lon":51.2119,"sunrise":true,"sunset":true,"img":"img/spots/traina.jpg","credit":"Alex Sergeev, CC BY-SA 3.0, Wikimedia Commons","ar":{"name":"ترينة","shoot":"منخفض كارستي، صخر كلسي نحتته الرياح، وكثبان.","light":"الشمس الواطية تبرز نحت الصخر.","season":"","caution":"ترينة ملك خاص لعائلة من آل ثاني حسب ويكيبيديا، فلا تطير فوق المزرعة والبيوت. مكان الحفرة بالضبط مو معروف."},"en":{"name":"Traina","shoot":"A karst depression with wind-carved limestone and dunes.","light":"Low sun brings out the carved rock.","season":"","caution":"Wikipedia says Traina is private property of an Al Thani family, so don't fly over the farm or houses. The sinkhole's exact position isn't known."}}];
+const RULES = {"ar":["طيّر بس داخل المناطق الأربع، وشيّك تطبيق مطراش قبل كل طلعة.","الأوقات: من الشروق لين 9:00 الصبح، ومن 2:00 الظهر لين الغروب. يعني ساعة الشروق الذهبية وساعة الغروب كلها داخل الوقت المسموح.","قانون رقم 10 لسنة 2026: لازم تسجّل الدرون وتاخذ ترخيص وتصريح تشغيل، والعقوبات توصل 7 سنين سجن و300 ألف ريال. اللائحة التنفيذية ما انتشرت للحين، تابع هيئة الطيران المدني.","الارتفاع: ما فيه رقم رسمي منشور للحين. الصفحة تنصح ما تتعدى 100 م كهامش أمان.","الحياة الفطرية: لا تطير واطي فوق الطيور ولا فوق شواطئ تعشيش السلاحف، ولا تنشر مواقع الحبارى أو الصقور أو الأعشاش.","ابتعد عن المزارع الخاصة، الروض المسيّجة، المواقع الأثرية، ومنشآت النفط والصناعة.","الحدود بهالصفحة مرسومة يدوياً من خرائط الوزارة وممكن تختلف بمئات الأمتار، والهامش الآمن 100 م بس. المرجع الرسمي هو مطراش."],"en":["Fly only inside the four zones, and check the Metrash app before every flight.","Hours: sunrise to 9:00 AM, and 2:00 PM to sunset. Both golden hours fall inside the allowed windows.","Law No. 10 of 2026: drones must be registered and pilots need a licence and an operating permit. Penalties reach 7 years in prison and QAR 300,000. The executive regulations aren't out yet, so follow the Civil Aviation Authority.","Height: no official figure is published yet. This page suggests staying under 100 m as a margin.","Wildlife: don't fly low over birds or turtle-nesting beaches, and never share the location of houbara, falcons or nests.","Stay away from private farms, fenced rawdas, heritage sites, and oil or industrial facilities.","The edges on this page are traced by hand from the ministry maps and can be off by a few hundred metres, and the safe margin is only 100 m. Metrash is the official reference."]};
+const TOWNS = [{"ar":"الدوحة","en":"Doha","lat":25.2854,"lon":51.531},{"ar":"الوكرة","en":"Al Wakrah","lat":25.17,"lon":51.6},{"ar":"مسيعيد","en":"Mesaieed","lat":24.99,"lon":51.55},{"ar":"الرويس","en":"Al Ruwais","lat":26.1333,"lon":51.2167},{"ar":"الزبارة","en":"Al Zubarah","lat":25.9786,"lon":51.0264},{"ar":"الشحانية","en":"Al Shahaniya","lat":25.3722,"lon":51.2047},{"ar":"العطورية","en":"Al Utouriya","lat":25.515,"lon":51.2031},{"ar":"النصرانية","en":"Al Nasraniya","lat":25.4031,"lon":51.0731},{"ar":"أبو سمرة","en":"Abu Samra","lat":24.738,"lon":50.8953},{"ar":"أم باب","en":"Umm Bab","lat":25.2097,"lon":50.8133},{"ar":"الغويرية","en":"Al Ghuwariyah","lat":25.8294,"lon":51.2453},{"ar":"خور العديد (خارج)","en":"Khor Al Adaid (outside)","lat":24.6354,"lon":51.3894},{"ar":"دحل المسفر (خارج)","en":"Dahl Al Misfir (outside)","lat":25.1752,"lon":51.2117},{"ar":"مضمار الهجن (خارج)","en":"Camel racetrack (outside)","lat":25.4117,"lon":51.2135},{"ar":"جبل الجساسية (خارج)","en":"Jebel Jassasiya (outside)","lat":25.9521,"lon":51.4063},{"ar":"قرين أبو البول (خارج)","en":"Qurayn Abu al Bawl (outside)","lat":24.7178,"lon":51.0475}];
+const ALT_LIMIT = {"ar":"ما انتشر للحين، والأدلة القديمة تذكر 120 م","en":"not yet published; older guides say 120 m","safe":100};
+const ZONE_ORDER = ["north","west1","west2","south"];
+const ZONE_DESC = {"north":{"ar":"الساحل الشرقي من الغارية لين فويرط، ولداخل روض ومزارع. البحر خارج المنطقة. قريبة بس خارجها: جبل الجساسية (حوالي 1 كم بعد الحد الجنوبي الشرقي)، المفجر ومحمية أم تيس، وشاطئ الأذربيجاني على الحد.","en":"The east coast from Al Ghariyah to Fuwairit, with rawdas and farms inland. The sea is outside the zone. Close but outside: Jebel Jassasiya (about 1 km past the south-east edge), Al Mafjar and Umm Tais, and Azerbaijani Beach on the edge."},"west1":{"ar":"سهل داخلي مفتوح ومزارع. أقل منطقة فيها معالم موثقة. خارجها: أبو سدرة والسويحلية على الحد الغربي.","en":"An open inland plain with farms, and the fewest documented sights. Outside it: Abu Sidrah and Al Suwaihliya on the west edge."},"west2":{"ar":"روض وأودية بين النصرانية وروضة راشد. خارجها: مضمار الشحانية للهجن (حوالي 8 كم) ودحل المسفر (حوالي 3.5 كم جنوب الحد).","en":"Rawdas and wadis between Al Nasraniya and Rawdat Rashed. Outside it: the Al Shahaniya camel racetrack (about 8 km away) and Dahl Al Misfir (about 3.5 km south of the edge)."},"south":{"ar":"أكبر منطقة: تلال الخرارة الكلسية، سبخات وصحراء مفتوحة. خارجها: خور العديد (1–2 كم جنوب الحد)، كثبان مسيعيد، شاطئ سيلين، وقرين أبو البول أعلى نقطة في قطر.","en":"The largest zone: the Al Kharrara limestone hills, sabkhas and open desert. Outside it: Khor Al Adaid (1–2 km south of the edge), the Mesaieed dunes, Sealine Beach, and Qurayn Abu al Bawl, Qatar's highest point."}};
+
+const T = {
+ ar:{title:"مناطق الدرون في قطر",subtitle:"المناطق المسموح فيها تطيير الدرون حسب خرائط وزارة الداخلية، مع هامش أمان 100 م داخل كل حد، وأماكن تستاهل التصوير في كل منطقة.",
+  gps:"تحقق من موقعي",tap:"اختر نقطة على الخريطة",check:"تحقق",pastePh:"الصق إحداثيات أو رابط قوقل ماب",
+  idleBig:"حدد موقعك عشان نتحقق",src_gps:"المصدر: GPS الجهاز (دقة ± {a} م)",src_tap:"المصدر: نقطة اخترتها على الخريطة",src_paste:"المصدر: إحداثيات ملصوقة",
+  place:"المكان",time:"الوقت",alt:"الارتفاع",
+  p_ok:"داخل المنطقة الآمنة",p_warn:"قريب من الحد",p_bad:"خارج المناطق",p_idle:"بانتظار الموقع",
+  p_ok_d:"{z} — تبعد {d} عن أقرب حد. الهامش الآمن محترم.",
+  p_warn_d:"{z} — بس تبعد {d} فقط عن الحد. الحدود تقريبية، ادخل أكثر من 100 م للداخل قبل ما تطير.",
+  p_bad_d:"أقرب منطقة: {z} على بعد {d} باتجاه {b}. لا تطير هنا.",
+  p_idle_d:"اضغط «تحقق من موقعي» أو اختر نقطة على الخريطة.",
+  t_ok:"الوقت مسموح",t_warn:"قرّب يسكّر الوقت",t_bad:"خارج الوقت المسموح",
+  t_ok_d:"الفترة الحالية تنتهي {e} (باقي {r}).",
+  t_warn_d:"باقي {r} وتنتهي الفترة {e}. ابدأ الهبوط الحين.",
+  t_bad_d:"الفترة الجاية تبدأ {s}.",
+  t_today:"اليوم: الشروق {sr} — 9:00 ص، و 2:00 م — الغروب {ss}.",
+  a_ok:"ضمن الهامش",a_warn:"فوق الهامش",a_d_ok:"خطتك {h} م. الحد الرسمي {lim}، والهامش اللي ننصح فيه {safe} م.",a_d_warn:"خطتك {h} م أعلى من الهامش الآمن ({safe} م). الحد الرسمي {lim}.",
+  altLabel:"أعلى ارتفاع تخطط له",m:"م",
+  v_ok:"تقدر تطير هنا الحين",v_warn:"انتبه قبل ما تطير",v_bad:"لا تطير الحين",
+  gpsBlocked:"المتصفح ما سمح بالموقع هنا. لو فاتح الصفحة داخل Claude، الموقع مقفول — اختر نقطة على الخريطة أو الصق الإحداثيات من قوقل ماب.",
+  gpsWait:"جاري تحديد موقعك…",gpsLow:"دقة GPS ضعيفة (± {a} م). اطلع مكان مفتوح وانتظر شوي.",
+  tapOn:"اضغط على الخريطة لاختيار نقطة",pasteBad:"ما قدرت أقرا الإحداثيات. مثال: 25.98, 51.25",
+  rulesH:"القواعد باختصار",lgOuter:"الحد التقريبي للمنطقة (من خرائط الوزارة)",lgSafe:"المساحة الآمنة (100 م داخل الحد)",lgYou:"موقعك",
+  mapHint:"الحدود منقولة يدوياً من خرائط وزارة الداخلية وممكن تختلف بمئات الأمتار. تأكد دايماً من تطبيق مطراش.",
+  shoot:"وش تصوّر",light:"أفضل إضاءة",season:"الموسم",caution:"تنبيه",gmaps:"افتح في قوقل ماب",onmap:"على الخريطة",
+  sunrise:"شروق",sunset:"غروب",inSafe:"داخل المساحة الآمنة",nearEdge:"قريب من الحد",outside:"خارج المنطقة",checkSpot:"قريب من الحد أو خارجه — تحقق قبل ما تطير",
+  km2:"كم²",traced:"المساحة الرسمية {o} كم² · الآمنة {s} كم²",
+  dirs:["الشمال","الشمال الشرقي","الشرق","الجنوب الشرقي","الجنوب","الجنوب الغربي","الغرب","الشمال الغربي"],
+  am:"ص",pm:"م",hr:"س",min:"د"},
+ en:{title:"Qatar Drone Zones",subtitle:"Where drones are allowed, from the Ministry of Interior maps, with a 100 m safety margin inside every edge, plus what is worth shooting in each zone.",
+  gps:"Check my location",tap:"Pick a point on the map",check:"Check",pastePh:"Paste coordinates or a Google Maps link",
+  idleBig:"Set your location to check",src_gps:"Source: device GPS (± {a} m)",src_tap:"Source: a point you picked on the map",src_paste:"Source: pasted coordinates",
+  place:"Place",time:"Time",alt:"Height",
+  p_ok:"Inside the safe area",p_warn:"Close to the edge",p_bad:"Outside the zones",p_idle:"Waiting for location",
+  p_ok_d:"{z}, {d} from the nearest edge. The safety margin holds.",
+  p_warn_d:"{z}, but only {d} from the edge. The lines are approximate, so move more than 100 m inside before flying.",
+  p_bad_d:"Nearest zone: {z}, {d} to the {b}. Do not fly here.",
+  p_idle_d:"Tap “Check my location” or pick a point on the map.",
+  t_ok:"Flying hours",t_warn:"Window closing soon",t_bad:"Outside flying hours",
+  t_ok_d:"This window ends at {e} ({r} left).",
+  t_warn_d:"{r} left, the window ends at {e}. Start landing now.",
+  t_bad_d:"The next window opens at {s}.",
+  t_today:"Today: sunrise {sr} to 9:00 AM, and 2:00 PM to sunset {ss}.",
+  a_ok:"Within margin",a_warn:"Above margin",a_d_ok:"You plan {h} m. Official limit {lim}; we suggest staying under {safe} m.",a_d_warn:"You plan {h} m, above the suggested {safe} m. Official limit {lim}.",
+  altLabel:"Highest altitude you plan",m:"m",
+  v_ok:"You can fly here now",v_warn:"Check before you fly",v_bad:"Do not fly now",
+  gpsBlocked:"The browser did not allow location here. Inside Claude, location is blocked, so pick a point on the map or paste coordinates from Google Maps.",
+  gpsWait:"Finding your location…",gpsLow:"GPS accuracy is low (± {a} m). Move to open ground and wait a moment.",
+  tapOn:"Tap the map to pick a point",pasteBad:"Couldn't read those coordinates. Example: 25.98, 51.25",
+  rulesH:"The rules in short",lgOuter:"Approximate zone edge (from the ministry maps)",lgSafe:"Safe area (100 m inside the edge)",lgYou:"You",
+  mapHint:"The edges were traced from the Ministry of Interior maps and can be off by a few hundred metres. Always confirm in the Metrash app.",
+  shoot:"What to shoot",light:"Best light",season:"Season",caution:"Caution",gmaps:"Open in Google Maps",onmap:"Show on map",
+  sunrise:"Sunrise",sunset:"Sunset",inSafe:"Inside the safe area",nearEdge:"Near the edge",outside:"Outside the zone",checkSpot:"Near or outside the edge, check before flying",
+  km2:"km²",traced:"Official {o} km² · safe area {s} km²",
+  dirs:["north","north-east","east","south-east","south","south-west","west","north-west"],
+  am:"AM",pm:"PM",hr:"h",min:"min"}
+};
+let LANG = "ar";
+try{ const s=localStorage.getItem("dz-lang"); if(s==="en"||s==="ar") LANG=s; }catch(e){}
+const t=(k,v={})=>String(T[LANG][k]??k).replace(/\{(\w+)\}/g,(_,n)=>v[n]??"");
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ---------- geometry ---------- */
+const R=6371000;
+function toXY(lat,lon,lat0){return [lon*Math.PI/180*R*Math.cos(lat0*Math.PI/180), lat*Math.PI/180*R];}
+function inRing(lat,lon,ring){let c=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const [yi,xi]=ring[i],[yj,xj]=ring[j];if(((yi>lat)!==(yj>lat))&&(lon<(xj-xi)*(lat-yi)/(yj-yi)+xi))c=!c;}return c;}
+function distToRing(lat,lon,ring){const [px,py]=toXY(lat,lon,lat);let best=Infinity;for(let i=0;i<ring.length-1;i++){const [ax,ay]=toXY(ring[i][0],ring[i][1],lat),[bx,by]=toXY(ring[i+1][0],ring[i+1][1],lat);const dx=bx-ax,dy=by-ay;let u=((px-ax)*dx+(py-ay)*dy)/(dx*dx+dy*dy);u=Math.max(0,Math.min(1,u));const d=Math.hypot(px-(ax+u*dx),py-(ay+u*dy));if(d<best)best=d;}return best;}
+function nearestOnRing(lat,lon,ring){const [px,py]=toXY(lat,lon,lat);let best={d:Infinity};for(let i=0;i<ring.length-1;i++){const [ax,ay]=toXY(ring[i][0],ring[i][1],lat),[bx,by]=toXY(ring[i+1][0],ring[i+1][1],lat);const dx=bx-ax,dy=by-ay;let u=((px-ax)*dx+(py-ay)*dy)/(dx*dx+dy*dy);u=Math.max(0,Math.min(1,u));const qx=ax+u*dx,qy=ay+u*dy,d=Math.hypot(px-qx,py-qy);if(d<best.d)best={d,qx,qy,px,py};}return best;}
+function bearingIdx(dx,dy){const a=(Math.atan2(dx,dy)*180/Math.PI+360)%360;return Math.round(a/45)%8;}
+function classify(lat,lon){
+  let res=null;
+  for(const k of ZONE_ORDER){const z=ZONES[k];
+    if(inRing(lat,lon,z.outer)){const d=distToRing(lat,lon,z.outer);const safe=z.safe.some(r=>inRing(lat,lon,r));return {s:safe?"ok":"warn",zone:k,d};}}
+  for(const k of ZONE_ORDER){const n=nearestOnRing(lat,lon,ZONES[k].outer);if(!res||n.d<res.d)res={s:"bad",zone:k,d:n.d,b:bearingIdx(n.qx-n.px,n.qy-n.py)};}
+  return res;
+}
+const fmtD=m=>m<1000?`${Math.round(m/10)*10} ${LANG==="ar"?"م":"m"}`:`${(m/1000).toFixed(m<10000?1:0)} ${LANG==="ar"?"كم":"km"}`;
+
+/* ---------- time (Qatar is UTC+3 all year) ---------- */
+const QA_OFF=3*3600e3;
+function qaDate(ms){const d=new Date(ms+QA_OFF);return {y:d.getUTCFullYear(),m:d.getUTCMonth(),d:d.getUTCDate()};}
+function qaAt(day,h,mi=0){return Date.UTC(day.y,day.m,day.d,h,mi)-QA_OFF;}
+function fmtT(ms){const d=new Date(ms+QA_OFF);let h=d.getUTCHours(),m=d.getUTCMinutes();const pm=h>=12;h=h%12||12;return `${h}:${String(m).padStart(2,"0")} ${pm?t("pm"):t("am")}`;}
+function fmtDur(ms){const m=Math.max(0,Math.round(ms/60000));const h=Math.floor(m/60);return h?`${h} ${t("hr")} ${m%60} ${t("min")}`:`${m} ${t("min")}`;}
+function windowsFor(day,lat,lon){const noon=new Date(qaAt(day,12));const st=SunCalc.getTimes(noon,lat,lon);return {sr:st.sunrise.getTime(),ss:st.sunset.getTime(),w:[[st.sunrise.getTime(),qaAt(day,9)],[qaAt(day,14),st.sunset.getTime()]]};}
+const WARN_MIN=15;
+function timeStatus(lat,lon,now=Date.now()){
+  const day=qaDate(now);const W=windowsFor(day,lat,lon);
+  for(const [a,b] of W.w){if(now>=a&&now<b){const r=b-now;return {s:r<WARN_MIN*60e3?"warn":"ok",end:b,r,W};}}
+  let next=W.w.find(([a])=>a>now);
+  if(!next){const tm=new Date(now+86400e3);const W2=windowsFor(qaDate(tm.getTime()),lat,lon);next=W2.w[0];}
+  return {s:"bad",start:next[0],W};
+}
+
+/* ---------- state ---------- */
+let point=null, src=null, acc=null, tapMode=false;
+const QA_CENTER=[25.3,51.2];
+
+function setRow(id,s,pill,title,desc){const r=$(id);r.dataset.s=s;$(id+"-pill").textContent=pill;$(id+"-t").textContent=title;$(id+"-d").textContent=desc;}
+function render(){
+  const lat=point?point[0]:QA_CENTER[0], lon=point?point[1]:QA_CENTER[1];
+  // place
+  let ps="idle";
+  if(point){const c=classify(lat,lon);ps=c.s;const zn=ZONES[c.zone][LANG];
+    if(c.s==="ok")setRow("r-place","ok",t("place"),t("p_ok"),t("p_ok_d",{z:zn,d:fmtD(c.d)}));
+    else if(c.s==="warn")setRow("r-place","warn",t("place"),t("p_warn"),t("p_warn_d",{z:zn,d:fmtD(c.d)}));
+    else setRow("r-place","bad",t("place"),t("p_bad"),t("p_bad_d",{z:zn,d:fmtD(c.d),b:T[LANG].dirs[c.b]}));
+  } else setRow("r-place","idle",t("place"),t("p_idle"),t("p_idle_d"));
+  // time
+  const ts=timeStatus(lat,lon);
+  const today=t("t_today",{sr:fmtT(ts.W.sr),ss:fmtT(ts.W.ss)});
+  if(ts.s==="ok")setRow("r-time","ok",t("time"),t("t_ok"),t("t_ok_d",{e:fmtT(ts.end),r:fmtDur(ts.r)})+" "+today);
+  else if(ts.s==="warn")setRow("r-time","warn",t("time"),t("t_warn"),t("t_warn_d",{e:fmtT(ts.end),r:fmtDur(ts.r)})+" "+today);
+  else setRow("r-time","bad",t("time"),t("t_bad"),t("t_bad_d",{s:fmtT(ts.start)})+" "+today);
+  // altitude
+  const h=Number($("alt-in").value)||0;const lim=ALT_LIMIT[LANG];const safe=ALT_LIMIT.safe;
+  const as=h<=safe?"ok":"warn";
+  setRow("r-alt",as,t("alt"),as==="ok"?t("a_ok"):t("a_warn"),t(as==="ok"?"a_d_ok":"a_d_warn",{h,lim,safe}));
+  // verdict
+  const order={idle:1,ok:0,warn:2,bad:3};
+  let worst=[ps,ts.s,as].reduce((a,b)=>order[b]>order[a]?b:a,"ok");
+  const v=$("verdict");
+  if(!point){v.dataset.s="idle";$("v-big").textContent=t("idleBig");$("v-src").textContent="";}
+  else{v.dataset.s=worst;$("v-big").textContent=worst==="ok"?t("v_ok"):worst==="warn"?t("v_warn"):t("v_bad");
+    $("v-src").textContent=src==="gps"?t("src_gps",{a:Math.round(acc||0)}):src==="tap"?t("src_tap"):t("src_paste");}
+}
+
+/* ---------- map ---------- */
+const map=L.map("map",{zoomControl:true,attributionControl:true,maxBounds:[[23.9,50.0],[26.8,52.4]],minZoom:7,maxZoom:17}).setView([25.45,51.2],8);
+map.attributionControl.setPrefix(false);
+const imgPane=map.createPane("imagery");imgPane.style.zIndex=150;
+L.imageOverlay(IMAGERY.qatar.file,IMAGERY.qatar.bounds,{pane:"imagery",attribution:"Imagery © Esri, Maxar, Earthstar Geographics"}).addTo(map);
+for(const k of ZONE_ORDER)L.imageOverlay(IMAGERY[k].file,IMAGERY[k].bounds,{pane:"imagery"}).addTo(map);
+// Live tiles when the page is hosted outside the Claude sandbox
+(function(){const probe=new Image();probe.onload=()=>{L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:18,attribution:"Esri, Maxar"}).addTo(map).bringToBack();const lab=map.createPane("labels");lab.style.zIndex=390;lab.style.pointerEvents="none";L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",{pane:"labels",maxZoom:18}).addTo(map);imgPane.style.display="none";};probe.src="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/8/110/165";})();
+const zoneLayers={};
+for(const k of ZONE_ORDER){const z=ZONES[k];
+  const outer=L.polygon(z.outer,{color:"#ff5a3c",weight:2.5,dashArray:"7 6",fillColor:"#ff5a3c",fillOpacity:.06,interactive:false}).addTo(map);
+  L.polygon(z.safe,{color:"#2fbf6b",weight:1.5,fillColor:"#2fbf6b",fillOpacity:.22,interactive:false}).addTo(map);
+  zoneLayers[k]=outer;
+  zoneLayers[k+"_label"]=L.tooltip({permanent:true,direction:"center",className:"zlabel"}).setLatLng(outer.getBounds().getCenter()).setContent(z[LANG]).addTo(map);
+}
+const townLayer=L.layerGroup().addTo(map);
+function drawTowns(){townLayer.clearLayers();for(const tw of TOWNS)L.circleMarker([tw.lat,tw.lon],{radius:2.5,color:"#fff",weight:1,fillColor:"#fff",fillOpacity:1,interactive:false}).bindTooltip(tw[LANG],{permanent:true,direction:"right",offset:[4,0],className:"townlabel"}).addTo(townLayer);}
+const spotMarkers={};
+function drawSpots(){for(const m of Object.values(spotMarkers))m.remove();
+  SPOTS.forEach((s,i)=>{const mk=L.marker([s.lat,s.lon],{icon:L.divIcon({className:"",html:`<div class="spotpin">${i+1}</div>`,iconSize:[26,26],iconAnchor:[13,13]}),title:s[LANG].name}).addTo(map);
+    mk.on("click",()=>{const el=document.getElementById("spot-"+s.id);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});});
+    spotMarkers[s.id]=mk;});}
+let you=null, youAcc=null;
+function placeYou(){if(!point)return;if(!you){you=L.circleMarker(point,{radius:8,color:"#fff",weight:3,fillColor:"#2f7df6",fillOpacity:1}).addTo(map);youAcc=L.circle(point,{radius:acc||0,color:"#2f7df6",weight:1,fillOpacity:.12,interactive:false}).addTo(map);}else{you.setLatLng(point);youAcc.setLatLng(point);}youAcc.setRadius(src==="gps"?(acc||0):0);}
+map.on("click",e=>{point=[e.latlng.lat,e.latlng.lng];src="tap";acc=null;stopGps();placeYou();render();if(tapMode){tapMode=false;$("btn-tap").textContent=t("tap");}});
+
+/* ---------- inputs ---------- */
+let watchId=null;
+function stopGps(){if(watchId!==null&&navigator.geolocation){navigator.geolocation.clearWatch(watchId);watchId=null;}}
+function note(msg){const n=$("gps-note");n.hidden=!msg;n.textContent=msg||"";}
+$("btn-gps").addEventListener("click",()=>{
+  if(!("geolocation" in navigator)){note(t("gpsBlocked"));return;}
+  note(t("gpsWait"));stopGps();let first=true;
+  try{watchId=navigator.geolocation.watchPosition(p=>{point=[p.coords.latitude,p.coords.longitude];acc=p.coords.accuracy;src="gps";note(acc>200?t("gpsLow",{a:Math.round(acc)}):"");placeYou();render();if(first){map.setView(point,Math.max(map.getZoom(),12));first=false;}},
+    ()=>{note(t("gpsBlocked"));stopGps();},{enableHighAccuracy:true,maximumAge:10000,timeout:20000});}catch(e){note(t("gpsBlocked"));}
+});
+$("btn-tap").addEventListener("click",()=>{tapMode=true;$("btn-tap").textContent=t("tapOn");document.getElementById("map").scrollIntoView({behavior:"smooth",block:"center"});});
+function parseCoords(s){s=String(s).trim();let m=s.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/)||s.match(/[?&](?:q|query|ll|destination)=(-?\d+\.\d+),\s*(-?\d+\.\d+)/)||s.match(/(-?\d{1,2}\.\d+)\s*[,\s]\s*(-?\d{1,3}\.\d+)/);
+  if(!m)return null;let a=parseFloat(m[1]),b=parseFloat(m[2]);if(a>40&&b<40)[a,b]=[b,a];if(a<20||a>30||b<45||b>57)return null;return [a,b];}
+$("paste-form").addEventListener("submit",e=>{e.preventDefault();const p=parseCoords($("paste-in").value);if(!p){note(t("pasteBad"));return;}note("");stopGps();point=p;src="paste";acc=null;placeYou();map.setView(p,12);render();});
+$("alt-in").addEventListener("input",render);
+
+/* ---------- content ---------- */
+function gm(lat,lon){return `https://www.google.com/maps/search/?api=1&query=${lat.toFixed(5)},${lon.toFixed(5)}`;}
+function spotState(s){const c=classify(s.lat,s.lon);return c.s;}
+function renderContent(){
+  document.querySelectorAll("[data-t]").forEach(el=>el.textContent=t(el.dataset.t));
+  document.querySelectorAll("[data-tp]").forEach(el=>el.placeholder=t(el.dataset.tp));
+  $("rules-list").innerHTML=RULES[LANG].map(r=>`<li>${esc(r)}</li>`).join("");
+  let n=0;const html=ZONE_ORDER.map(k=>{const z=ZONES[k];
+    const spots=SPOTS.map((s,i)=>[s,i]).filter(([s])=>s.zone===k);
+    return `<section class="zone" id="zone-${k}"><header><h2>${esc(z[LANG])}</h2><span class="km">${esc(t("traced",{o:z.official_km2,s:z.safe_km2}))}</span></header>
+      <p class="zdesc">${esc(ZONE_DESC[k][LANG])}</p>
+      ${spots.map(([s,i])=>{const L_=s[LANG];const st=spotState(s);
+        const stTag=st==="ok"?`<span class="tag st-ok">${esc(t("inSafe"))}</span>`:st==="warn"?`<span class="tag st-warn">${esc(t("nearEdge"))}</span>`:`<span class="tag st-bad">${esc(t("outside"))}</span>`;
+        return `<article class="spot" id="spot-${esc(s.id)}">
+        ${s.img?`<figure><img src="${esc(s.img)}" alt="${esc(L_.name)}" loading="lazy"><figcaption>${esc((L_.imgnote?L_.imgnote+" · ":"")+(s.credit||""))}</figcaption></figure>`:""}
+        <div class="body"><div class="ttl"><h3><span class="num">${i+1}</span> ${esc(L_.name)}</h3></div>
+        <div class="tags">${s.sunrise?`<span class="tag sr">${esc(t("sunrise"))}</span>`:""}${s.sunset?`<span class="tag ss">${esc(t("sunset"))}</span>`:""}${stTag}</div>
+        <dl class="kv"><div><dt>${esc(t("shoot"))}</dt><dd>${esc(L_.shoot)}</dd></div>
+        <div><dt>${esc(t("light"))}</dt><dd>${esc(L_.light)}</dd></div>
+        ${L_.season?`<div><dt>${esc(t("season"))}</dt><dd>${esc(L_.season)}</dd></div>`:""}
+        ${L_.caution?`<div class="caution"><dt>${esc(t("caution"))}</dt><dd>${esc(L_.caution)}</dd></div>`:""}</dl>
+        <div class="actions"><a class="btn" href="${gm(s.lat,s.lon)}" target="_blank" rel="noopener">${esc(t("gmaps"))}</a><button class="btn" type="button" data-fly="${esc(s.id)}">${esc(t("onmap"))}</button><span class="mono note">${s.lat.toFixed(4)}, ${s.lon.toFixed(4)}</span></div>
+        </div></article>`;}).join("")}</section>`;}).join("");
+  $("zones").innerHTML=html;
+  document.querySelectorAll("[data-fly]").forEach(b=>b.addEventListener("click",()=>{const s=SPOTS.find(x=>x.id===b.dataset.fly);map.setView([s.lat,s.lon],14);document.getElementById("map").scrollIntoView({behavior:"smooth",block:"center"});}));
+  $("foot").innerHTML=FOOT[LANG];
+  for(const k of ZONE_ORDER)zoneLayers[k+"_label"].setContent(ZONES[k][LANG]);
+  drawTowns();drawSpots();
+}
+const FOOT={"ar":"\u003cp>\u003cb>صفحة غير رسمية.\u003c/b> الحدود مرسومة يدوياً من خرائط وزارة الداخلية (\u003ca href=\"https://moi.gov.qa/Drone.pdf\" target=\"_blank\" rel=\"noopener\">moi.gov.qa/Drone.pdf\u003c/a>) ومطابقة مع مواقع قرى معروفة. المرجع الرسمي هو تطبيق مطراش.\u003c/p>\u003cp>الأوقات: \u003ca href=\"https://www.qatar-tribune.com/article/256670/latest-news/qatar-permits-drone-operations-in-designated-areas\" target=\"_blank\" rel=\"noopener\">Qatar Tribune\u003c/a>، \u003ca href=\"https://thepeninsulaqatar.com/article/29/09/2026/interior-ministry-says-unmanned-aerial-vehicles-drones-to-be-permitted-in-designated-areas\" target=\"_blank\" rel=\"noopener\">The Peninsula\u003c/a> (29 سبتمبر 2026). القانون رقم 10 لسنة 2026: \u003ca href=\"https://thepeninsulaqatar.com/article/30/07/2026/civil-aviation-authority-explains-key-provisions-of-new-law-regulating-drones\" target=\"_blank\" rel=\"noopener\">The Peninsula\u003c/a>.\u003c/p>\u003cp>صور الأقمار الصناعية: Esri, Maxar, Earthstar Geographics. الصور: Alex Sergeev عبر Wikimedia Commons، رخصة CC BY-SA 3.0 (\u003ca href=\"https://commons.wikimedia.org/wiki/File:Jebel_Fuwayrit_cliffs.jpg\" target=\"_blank\" rel=\"noopener\">Fuwairit\u003c/a>, \u003ca href=\"https://commons.wikimedia.org/wiki/File:View_of_Al_Ghariyah_from_a_hill.jpg\" target=\"_blank\" rel=\"noopener\">Al Ghariyah\u003c/a>, \u003ca href=\"https://commons.wikimedia.org/wiki/File:A_depression_(rawda)_near_Jebel_Jassasiya_in_northern_Qatar.jpg\" target=\"_blank\" rel=\"noopener\">rawda\u003c/a>, \u003ca href=\"https://commons.wikimedia.org/wiki/File:Ruined_buildings_in_Al_Jemailiya.jpg\" target=\"_blank\" rel=\"noopener\">Al Jemailiya\u003c/a>, \u003ca href=\"https://commons.wikimedia.org/wiki/File:Vegetation_in_Rawdat_Rashed.jpg\" target=\"_blank\" rel=\"noopener\">Rawdat Rashed\u003c/a>, \u003ca href=\"https://commons.wikimedia.org/wiki/File:Limestone_arch_in_Al_Kharrara.jpg\" target=\"_blank\" rel=\"noopener\">Al Kharrara\u003c/a>, \u003ca href=\"https://commons.wikimedia.org/wiki/File:Traina_Sinkhole_north-west_of_Khawr_al_Udayd.jpg\" target=\"_blank\" rel=\"noopener\">Traina\u003c/a>).\u003c/p>\u003cp>آخر تحديث: 29 نوفمبر 2026.\u003c/p>","en":"\u003cp>\u003cb>Unofficial page.\u003c/b> The edges are traced by hand from the Ministry of Interior maps (\u003ca href=\"https://moi.gov.qa/Drone.pdf\" target=\"_blank\" rel=\"noopener\">moi.gov.qa/Drone.pdf\u003c/a>) and checked against known village positions. The Metrash app is the official reference.\u003c/p>\u003cp>Hours: \u003ca href=\"https://www.qatar-tribune.com/article/256670/latest-news/qatar-permits-drone-operations-in-designated-areas\" target=\"_blank\" rel=\"noopener\">Qatar Tribune\u003c/a>, \u003ca href=\"https://thepeninsulaqatar.com/article/29/09/2026/interior-ministry-says-unmanned-aerial-vehicles-drones-to-be-permitted-in-designated-areas\" target=\"_blank\" rel=\"noopener\">The Peninsula\u003c/a> (29 September 2026). Law No. 10 of 2026: \u003ca href=\"https://thepeninsulaqatar.com/article/30/07/2026/civil-aviation-authority-explains-key-provisions-of-new-law-regulating-drones\" target=\"_blank\" rel=\"noopener\">The Peninsula\u003c/a>.\u003c/p>\u003cp>Satellite imagery: Esri, Maxar, Earthstar Geographics. Photos: Alex Sergeev via Wikimedia Commons, CC BY-SA 3.0 (\u003ca href=\"https://commons.wikimedia.org/wiki/File:Jebel_Fuwayrit_cliffs.jpg\" target=\"_blank\" rel=\"noopener\">Fuwairit\u003c/a>, \u003ca href=\"https://commons.wikimedia.org/wiki/File:View_of_Al_Ghariyah_from_a_hill.jpg\" target=\"_blank\" rel=\"noopener\">Al Ghariyah\u003c/a>, \u003ca href=\"https://commons.wikimedia.org/wiki/File:A_depression_(rawda)_near_Jebel_Jassasiya_in_northern_Qatar.jpg\" target=\"_blank\" rel=\"noopener\">rawda\u003c/a>, \u003ca href=\"https://commons.wikimedia.org/wiki/File:Ruined_buildings_in_Al_Jemailiya.jpg\" target=\"_blank\" rel=\"noopener\">Al Jemailiya\u003c/a>, \u003ca href=\"https://commons.wikimedia.org/wiki/File:Vegetation_in_Rawdat_Rashed.jpg\" target=\"_blank\" rel=\"noopener\">Rawdat Rashed\u003c/a>, \u003ca href=\"https://commons.wikimedia.org/wiki/File:Limestone_arch_in_Al_Kharrara.jpg\" target=\"_blank\" rel=\"noopener\">Al Kharrara\u003c/a>, \u003ca href=\"https://commons.wikimedia.org/wiki/File:Traina_Sinkhole_north-west_of_Khawr_al_Udayd.jpg\" target=\"_blank\" rel=\"noopener\">Traina\u003c/a>).\u003c/p>\u003cp>Last updated: 29 November 2026.\u003c/p>"};
+function setLang(l){LANG=l;try{localStorage.setItem("dz-lang",l);}catch(e){}
+  const app=$("app");app.dir=l==="ar"?"rtl":"ltr";app.lang=l;$("lang-ar").setAttribute("aria-pressed",l==="ar");$("lang-en").setAttribute("aria-pressed",l==="en");
+  if(tapMode)tapMode=false;renderContent();render();}
+$("lang-ar").addEventListener("click",()=>setLang("ar"));
+$("lang-en").addEventListener("click",()=>setLang("en"));
+setLang(LANG);
+setInterval(render,30000);
+</script>
+</body></html>
