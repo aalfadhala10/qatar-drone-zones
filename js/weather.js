@@ -1,8 +1,6 @@
 // Wind and dust from Open-Meteo (free, no key). Emits "wx" when data arrives.
 import { emit } from "./state.js";
-
-export const WX_WARN = 28; // km/h: small drones start to struggle
-export const WX_BAD = 38;  // km/h: don't fly
+import { windLimits } from "./drone.js";
 
 export let wx = { state: "idle" };
 let lastAt = null, lastTime = 0;
@@ -52,11 +50,12 @@ export async function loadWx(lat, lon) {
   emit("wx");
 }
 
-/** ok / warn / bad from wind, gusts, dust and visibility; null until loaded. */
+/** ok / warn / bad from wind and gusts (against the drone's limit), dust and visibility; null until loaded. */
 export function wxStatus() {
   if (wx.state !== "ok") return null;
   const wmax = Math.max(wx.g ?? 0, wx.w80 ?? 0, wx.w ?? 0);
-  let s = wmax >= WX_BAD ? "bad" : wmax >= WX_WARN ? "warn" : "ok";
+  const lim = windLimits(); // from the "my drone" setting
+  let s = wmax >= lim.bad ? "bad" : wmax >= lim.warn ? "warn" : "ok";
   if (wx.dust != null) { if (wx.dust >= 400) s = "bad"; else if (wx.dust >= 150 && s === "ok") s = "warn"; }
   if (wx.vis != null) { if (wx.vis < 2000) s = "bad"; else if (wx.vis < 5000 && s === "ok") s = "warn"; }
   return s;

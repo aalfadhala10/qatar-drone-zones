@@ -62,8 +62,8 @@ export default {
   wx_na_d: "Couldn't get weather data. Inside Claude this is blocked and works on the website version; otherwise try again shortly.",
   wx_d: "Wind {w} km/h from the {dir}, gusts to {g} km/h, and about {w80} km/h at 80 m. Dust {du} µg/m³, visibility {vis}.",
   wx_tip_ok: "",
-  wx_tip_warn: "Small drones struggle above 28 km/h, so keep it close and low.",
-  wx_tip_bad: "Gusts or wind above 38 km/h, or dust cutting visibility badly.",
+  wx_tip_warn: "Wind is close to your drone's limit ({bad} km/h), so keep it close and low.",
+  wx_tip_bad: "Wind or gusts reach your drone's limit ({bad} km/h), or dust is cutting visibility badly.",
   wx_src: "Estimated by a weather model (Open-Meteo), not measured on site.",
   km: "km",
   insta: "Follow on Instagram",
@@ -114,4 +114,7 @@ export default {
   quizPass: "Well done, you're ready. Remember to check Metrash before you fly.",
   quizFail: "Go over the rules and the pre-flight checklist, then try again.",
   quizBest: "Your best: {b} of {n}",
+  droneLabel: "Your drone",
+  kmh: "km/h",
+  droneHint: "The number is the most wind the maker says the drone can handle. We warn from 75% of it. Check “max wind speed resistance” in your manual.",
 };

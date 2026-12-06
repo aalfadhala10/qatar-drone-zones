@@ -15,6 +15,17 @@ const HEIGHT_INPUT = `
     <span data-t="m"></span>
   </div>`;
 
+const DRONE_INPUT = `
+  <div class="alt drone">
+    <label for="drone-cls" data-t="droneLabel"></label>
+    <select id="drone-cls"></select>
+    <span id="drone-custom" hidden>
+      <input id="drone-kmh" type="number" inputmode="numeric" min="10" max="120" step="1" aria-labelledby="drone-cls">
+      <span data-t="kmh"></span>
+    </span>
+  </div>
+  <p class="note" data-t="droneHint"></p>`;
+
 export function VerdictCard() {
   return `
     <section class="verdict card" id="verdict" data-s="idle" aria-live="polite">
@@ -23,7 +34,7 @@ export function VerdictCard() {
         <div><div class="big" id="v-big"></div><div class="note" id="v-src"></div></div>
       </div>
       <div class="rows">
-        ${StatusRow("r-place")}${StatusRow("r-time")}${StatusRow("r-wx")}${StatusRow("r-alt", HEIGHT_INPUT)}
+        ${StatusRow("r-place")}${StatusRow("r-time")}${StatusRow("r-wx", DRONE_INPUT)}${StatusRow("r-alt", HEIGHT_INPUT)}
       </div>
       <div class="actions">
         <button class="btn primary" type="button" id="btn-gps" data-t="gps"></button>

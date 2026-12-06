@@ -8,6 +8,7 @@ import { $, nf, fmtDist } from "./util.js";
 import { classify } from "./geo.js";
 import { timeStatus, fmtTime, fmtDuration } from "./qatar-time.js";
 import { wx, wxStatus } from "./weather.js";
+import { windLimits } from "./drone.js";
 
 const QA_CENTER = [25.3, 51.2]; // used for sun times before a location is set
 const SEVERITY = { ok: 0, idle: 1, warn: 2, bad: 3 };
@@ -46,7 +47,7 @@ function weatherRow() {
   const vis = wx.vis == null ? "—"
     : wx.vis >= 10000 ? `${Math.round(wx.vis / 1000)} ${t("km")}` : `${(wx.vis / 1000).toFixed(1)} ${t("km")}`;
   const dir = wx.dir == null ? "—" : dirName(Math.round(wx.dir / 45) % 8);
-  const tip = t("wx_tip_" + s);
+  const tip = t("wx_tip_" + s, windLimits());
   const d = t("wx_d", { w: nf(wx.w), dir, g: nf(wx.g), w80: nf(wx.w80), du: nf(wx.dust), vis }) +
     " " + (tip ? tip + " " : "") + t("wx_src");
   setRow("r-wx", s, t("wx_" + s), d, label);

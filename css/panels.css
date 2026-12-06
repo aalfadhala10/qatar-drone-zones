@@ -57,6 +57,8 @@
 .paste input { flex: 1; min-width: 0; }
 .alt { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 6px; }
 .alt input { width: 90px; }
+.alt select { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; background: var(--card); min-height: 40px; max-width: 100%; }
+.drone + .note { margin-top: 4px; }
 
 /* Fold-out panels */
 .fold { display: grid; gap: 10px; }

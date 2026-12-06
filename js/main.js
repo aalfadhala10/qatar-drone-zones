@@ -14,6 +14,7 @@ import { initLocation } from "./location.js";
 import { renderChecklist, initChecklist } from "./checklist.js";
 import { renderSpots, initSpots } from "./spots.js";
 import { renderQuiz, initQuiz } from "./quiz.js";
+import { renderDroneSetting, initDroneSetting } from "./drone.js";
 import { StatusBanner } from "./components/status-banner.js";
 
 /** Everything that holds text: redrawn on a language change. */
@@ -29,6 +30,7 @@ function renderText() {
   $("foot").innerHTML = FOOT[lang];
   $("status-slot").innerHTML = StatusBanner();
   renderQuiz();
+  renderDroneSetting();
   renderChecklist();
   renderSpots();
   relabelMap();
@@ -44,6 +46,7 @@ initMap("map").on("zoomend", redrawSun);
 on("lang", () => { state.tapMode = false; renderText(); renderVerdict(); });
 on("point", p => { placeYou(); drawSun(p[0], p[1]); loadWx(p[0], p[1]); renderVerdict(); });
 on("wx", renderVerdict);
+on("drone", renderVerdict);
 on("tick", renderVerdict);
 
 for (const l of ["ar", "en"]) $("lang-" + l).addEventListener("click", () => { setLang(l); emit("lang"); });
@@ -52,6 +55,7 @@ $("alt-in").addEventListener("input", renderVerdict);
 initLocation();
 initChecklist();
 initQuiz();
+initDroneSetting();
 initSpots();
 
 // 3. First render, then refresh the time check every 30 seconds.
