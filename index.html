@@ -112,6 +112,10 @@ dl.kv{margin:0;display:grid;gap:6px}
 dl.kv div{display:grid;gap:0}
 dl.kv dt{font-size:.75rem;letter-spacing:.04em;color:var(--ink-2);font-weight:600}
 dl.kv dd{margin:0}
+.share{border-top:1px dashed var(--line);padding-top:10px;display:grid;gap:8px}
+.share textarea{width:100%;min-height:64px;resize:vertical;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--sand-0);color:var(--ink);font:inherit;font-size:.9rem}
+.btn.ig{border-color:#d6249f;color:#b0177f}
+:root[data-theme="dark"] .btn.ig{color:#ff7ac6}
 .caution{border-inline-start:3px solid var(--warn);padding-inline-start:10px}
 footer{margin-top:28px;border-top:1px solid var(--line);padding-top:14px;font-size:.82rem;color:var(--ink-2);display:grid;gap:6px}
 .spotpin{background:var(--ink);color:var(--sand-0);border:2px solid #fff;border-radius:50%;width:26px;height:26px;display:grid;place-items:center;font:600 12px/1 var(--f-mono);box-shadow:0 1px 4px rgba(0,0,0,.5)}
@@ -244,7 +248,7 @@ const T = {
   gpsBlocked:"المتصفح ما سمح بالموقع هنا. لو فاتح الصفحة داخل Claude، الموقع مقفول — اختر نقطة على الخريطة أو الصق الإحداثيات من قوقل ماب.",
   gpsWait:"جاري تحديد موقعك…",gpsLow:"دقة GPS ضعيفة (± {a} م). اطلع مكان مفتوح وانتظر شوي.",
   tapOn:"اضغط على الخريطة لاختيار نقطة",pasteBad:"ما قدرت أقرا الإحداثيات. مثال: 25.98, 51.25",
-  rulesH:"القواعد باختصار",wx:"الرياح والغبار",wx_idle:"بانتظار الموقع",wx_idle_d:"حدد موقعك عشان نجيب الرياح والغبار عنده.",wx_load:"جاري جلب الطقس…",
+  rulesH:"القواعد باختصار",share:"صوّرت هنا؟ شاركها",shareNote:"انسخ الوصف، نزّل صورتك على إنستقرام وحط الهاشتاق ومنشن @al.fadala. شارك بس اللقطات اللي صوّرتها داخل المنطقة وبالوقت المسموح.",copy:"انسخ الوصف",copied:"تم النسخ",copyFail:"حدد النص وانسخه يدوياً",openIg:"افتح إنستقرام",seeTag:"شوف لقطات #درون_قطر",cap:"{name}، قطر 🇶🇦\n#درون_قطر @al.fadala",wx:"الرياح والغبار",wx_idle:"بانتظار الموقع",wx_idle_d:"حدد موقعك عشان نجيب الرياح والغبار عنده.",wx_load:"جاري جلب الطقس…",
   wx_ok:"الجو مناسب",wx_warn:"انتبه للرياح أو الغبار",wx_bad:"لا تطير: رياح أو غبار قوي",wx_na:"الطقس مو متوفر",
   wx_na_d:"ما قدرنا نجيب بيانات الطقس. داخل Claude هالخاصية مقفولة وتشتغل بنسخة الموقع، أو جرّب بعد شوي.",
   wx_d:"رياح {w} كم/س من {dir}، هبّات لين {g} كم/س، وعلى ارتفاع 80 م حوالي {w80} كم/س. الغبار {du} ميكروغرام/م³ والرؤية {vis}.",
@@ -276,7 +280,7 @@ const T = {
   gpsBlocked:"The browser did not allow location here. Inside Claude, location is blocked, so pick a point on the map or paste coordinates from Google Maps.",
   gpsWait:"Finding your location…",gpsLow:"GPS accuracy is low (± {a} m). Move to open ground and wait a moment.",
   tapOn:"Tap the map to pick a point",pasteBad:"Couldn't read those coordinates. Example: 25.98, 51.25",
-  rulesH:"The rules in short",wx:"Wind and dust",wx_idle:"Waiting for location",wx_idle_d:"Set your location to get the wind and dust there.",wx_load:"Getting the weather…",
+  rulesH:"The rules in short",share:"Shot here? Share it",shareNote:"Copy the caption, post your photo on Instagram with the hashtag and tag @al.fadala. Only share shots you flew inside the zone and during the allowed hours.",copy:"Copy caption",copied:"Copied",copyFail:"Select the text and copy it",openIg:"Open Instagram",seeTag:"See #درون_قطر shots",cap:"{name}, Qatar 🇶🇦\n#درون_قطر @al.fadala",wx:"Wind and dust",wx_idle:"Waiting for location",wx_idle_d:"Set your location to get the wind and dust there.",wx_load:"Getting the weather…",
   wx_ok:"Good conditions",wx_warn:"Watch the wind or dust",wx_bad:"Don't fly: strong wind or dust",wx_na:"Weather unavailable",
   wx_na_d:"Couldn't get weather data. Inside Claude this is blocked and works on the website version; otherwise try again shortly.",
   wx_d:"Wind {w} km/h from the {dir}, gusts to {g} km/h, and about {w80} km/h at 80 m. Dust {du} µg/m³, visibility {vis}.",
@@ -481,10 +485,20 @@ function renderContent(){
         <div><dt>${esc(t("light"))}</dt><dd>${esc(L_.light)}</dd></div>
         ${L_.season?`<div><dt>${esc(t("season"))}</dt><dd>${esc(L_.season)}</dd></div>`:""}
         ${L_.caution?`<div class="caution"><dt>${esc(t("caution"))}</dt><dd>${esc(L_.caution)}</dd></div>`:""}</dl>
-        <div class="actions"><a class="btn" href="${gm(s.lat,s.lon)}" target="_blank" rel="noopener">${esc(t("gmaps"))}</a><button class="btn" type="button" data-fly="${esc(s.id)}">${esc(t("onmap"))}</button><span class="mono note">${s.lat.toFixed(4)}, ${s.lon.toFixed(4)}</span></div>
+        <div class="actions"><a class="btn" href="${gm(s.lat,s.lon)}" target="_blank" rel="noopener">${esc(t("gmaps"))}</a><button class="btn" type="button" data-fly="${esc(s.id)}">${esc(t("onmap"))}</button><button class="btn ig" type="button" data-share="${esc(s.id)}" aria-expanded="false" aria-controls="share-${esc(s.id)}">${esc(t("share"))}</button><span class="mono note">${s.lat.toFixed(4)}, ${s.lon.toFixed(4)}</span></div>
+        <div class="share" id="share-${esc(s.id)}" hidden>
+          <p class="note">${esc(t("shareNote"))}</p>
+          <textarea readonly id="cap-${esc(s.id)}" aria-label="Caption">${esc(t("cap",{name:L_.name}))}</textarea>
+          <div class="actions"><button class="btn" type="button" data-copy="${esc(s.id)}">${esc(t("copy"))}</button><a class="btn" href="https://www.instagram.com/" target="_blank" rel="noopener">${esc(t("openIg"))}</a><a class="btn" href="https://www.instagram.com/explore/tags/${encodeURIComponent("درون_قطر")}/" target="_blank" rel="noopener">${esc(t("seeTag"))}</a></div>
+        </div>
         </div></article>`;}).join("")}</section>`;}).join("");
   $("zones").innerHTML=html;
   document.querySelectorAll("[data-fly]").forEach(b=>b.addEventListener("click",()=>{const s=SPOTS.find(x=>x.id===b.dataset.fly);map.setView([s.lat,s.lon],14);drawSun(s.lat,s.lon);document.getElementById("map").scrollIntoView({behavior:"smooth",block:"center"});}));
+  document.querySelectorAll("[data-share]").forEach(b=>b.addEventListener("click",()=>{const p=document.getElementById("share-"+b.dataset.share);p.hidden=!p.hidden;b.setAttribute("aria-expanded",String(!p.hidden));}));
+  document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",()=>{const ta=document.getElementById("cap-"+b.dataset.copy);
+    const ok=()=>{b.textContent=t("copied");setTimeout(()=>b.textContent=t("copy"),1800);};
+    const fail=()=>{ta.focus();ta.select();b.textContent=t("copyFail");};
+    try{navigator.clipboard.writeText(ta.value).then(ok,fail);}catch(e){fail();}}));
   $("foot").innerHTML=FOOT[LANG];
   for(const k of ZONE_ORDER)zoneLayers[k+"_label"].setContent(ZONES[k][LANG]);
   drawTowns();drawSpots();renderCheck();
