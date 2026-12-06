@@ -1,0 +1,19 @@
+/* Flight planner, install button and offline notice. */
+.plan-form { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); }
+.plan-form label { display: grid; gap: 4px; font-size: .85rem; color: var(--ink-2); font-weight: 600; }
+.plan-form select, .plan-form input {
+  width: 100%; min-height: 40px; border: 1px solid var(--line); border-radius: 10px;
+  padding: 8px 10px; background: var(--card); color: var(--ink); font-weight: 400; font-size: .95rem;
+}
+.plan-form label:first-child { grid-column: 1 / -1; }
+.plan-form .dur { display: flex; align-items: center; gap: 8px; }
+.plan-form .dur input { width: 90px; }
+.plan-out #plan-wx:empty { display: none; }
+.plan-out #plan-wx { margin-top: 4px; }
+
+.btn.install { border-color: var(--gulf); color: var(--gulf); font-weight: 600; }
+.offline {
+  margin-top: 10px; padding: 8px 14px; border-radius: 12px;
+  background: var(--warn-bg); color: var(--ink); border: 1px solid var(--warn); font-size: .9rem;
+}
+.install-hint { margin-top: 8px; }

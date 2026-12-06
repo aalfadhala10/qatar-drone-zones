@@ -12,6 +12,7 @@ export function Header({ handle = "al.fadala" } = {}) {
         <a class="insta" href="https://www.instagram.com/${handle}/" target="_blank" rel="noopener">
           ${IG_ICON}<span data-t="insta"></span> <bdi dir="ltr">@${handle}</bdi>
         </a>
+        <button class="btn install" type="button" id="btn-install" data-t="install" hidden></button>
         <div class="lang" role="group" aria-label="Language">
           <button type="button" id="lang-ar" aria-pressed="true">عربي</button>
           <button type="button" id="lang-en" aria-pressed="false">English</button>

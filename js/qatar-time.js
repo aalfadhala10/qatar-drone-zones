@@ -27,7 +27,8 @@ export function sunTimes(day, lat, lon) {
   return SunCalc.getTimes(new Date(qaAt(day, 12)), lat, lon);
 }
 
-function windowsFor(day, lat, lon) {
+/** The two flying windows for a Qatar day: { sr, ss, w: [[start, end], [start, end]] } in ms. */
+export function windowsFor(day, lat, lon) {
   const st = sunTimes(day, lat, lon);
   const sr = st.sunrise.getTime(), ss = st.sunset.getTime();
   return { sr, ss, w: [[sr, qaAt(day, 9)], [qaAt(day, 14), ss]] };
@@ -45,4 +46,17 @@ export function timeStatus(lat, lon, now = Date.now()) {
   let next = W.w.find(([a]) => a > now);
   if (!next) next = windowsFor(qaDay(now + 86400e3), lat, lon).w[0];
   return { s: "bad", start: next[0], W };
+}
+
+/** "2026-12-06" + "06:30" (Qatar time) -> ms. */
+export function qaParse(dateStr, timeStr) {
+  const [y, m, d] = dateStr.split("-").map(Number);
+  const [h, mi] = timeStr.split(":").map(Number);
+  return Date.UTC(y, m - 1, d, h, mi) - QA_OFFSET;
+}
+
+/** ms -> { date: "2026-12-06", time: "06:30" } in Qatar time, for form inputs. */
+export function qaInputs(ms) {
+  const iso = new Date(ms + QA_OFFSET).toISOString();
+  return { date: iso.slice(0, 10), time: iso.slice(11, 16) };
 }

@@ -15,6 +15,8 @@ import { renderChecklist, initChecklist } from "./checklist.js";
 import { renderSpots, initSpots } from "./spots.js";
 import { renderQuiz, initQuiz } from "./quiz.js";
 import { renderDroneSetting, initDroneSetting } from "./drone.js";
+import { renderPlanner, initPlanner } from "./planner.js";
+import { renderPwa, initPwa } from "./pwa.js";
 import { StatusBanner } from "./components/status-banner.js";
 
 /** Everything that holds text: redrawn on a language change. */
@@ -31,6 +33,8 @@ function renderText() {
   $("status-slot").innerHTML = StatusBanner();
   renderQuiz();
   renderDroneSetting();
+  renderPlanner();
+  renderPwa();
   renderChecklist();
   renderSpots();
   relabelMap();
@@ -44,9 +48,9 @@ initMap("map").on("zoomend", redrawSun);
 
 // 2. Connect events.
 on("lang", () => { state.tapMode = false; renderText(); renderVerdict(); });
-on("point", p => { placeYou(); drawSun(p[0], p[1]); loadWx(p[0], p[1]); renderVerdict(); });
+on("point", p => { placeYou(); drawSun(p[0], p[1]); loadWx(p[0], p[1]); renderVerdict(); renderPlanner(false); });
 on("wx", renderVerdict);
-on("drone", renderVerdict);
+on("drone", () => { renderVerdict(); renderPlanner(); });
 on("tick", renderVerdict);
 
 for (const l of ["ar", "en"]) $("lang-" + l).addEventListener("click", () => { setLang(l); emit("lang"); });
@@ -56,6 +60,8 @@ initLocation();
 initChecklist();
 initQuiz();
 initDroneSetting();
+initPlanner();
+initPwa();
 initSpots();
 
 // 3. First render, then refresh the time check every 30 seconds.

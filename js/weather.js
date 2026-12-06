@@ -60,3 +60,16 @@ export function wxStatus() {
   if (wx.vis != null) { if (wx.vis < 2000) s = "bad"; else if (wx.vis < 5000 && s === "ok") s = "warn"; }
   return s;
 }
+
+/** Forecast wind for a planned hour (up to 7 days ahead). Resolves to { w, g } or null. */
+export async function forecastWind(lat, lon, ms) {
+  if (ms - Date.now() > 7 * 86400e3 || ms < Date.now() - 3600e3) return null;
+  const q = `latitude=${lat.toFixed(3)}&longitude=${lon.toFixed(3)}&hourly=wind_speed_10m,wind_gusts_10m` +
+    `&wind_speed_unit=kmh&timezone=GMT&forecast_days=8`;
+  let f;
+  try { f = await getJSON("https://api.open-meteo.com/v1/forecast?" + q); }
+  catch (e) { f = await getJSON("https://api.open-meteo.com/v1/gfs?" + q); }
+  const hour = new Date(ms).toISOString().slice(0, 13);
+  const i = f.hourly.time.findIndex(x => x.slice(0, 13) === hour);
+  return i < 0 ? null : { w: f.hourly.wind_speed_10m[i], g: f.hourly.wind_gusts_10m[i] };
+}
