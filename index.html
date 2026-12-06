@@ -150,6 +150,7 @@ footer{margin-top:28px;border-top:1px solid var(--line);padding-top:14px;font-si
         <div class="rows">
           <div class="row" id="r-place" data-s="idle"><span class="pill" id="r-place-pill"></span><div><div class="t" id="r-place-t"></div><div class="d" id="r-place-d"></div></div></div>
           <div class="row" id="r-time" data-s="idle"><span class="pill" id="r-time-pill"></span><div><div class="t" id="r-time-t"></div><div class="d" id="r-time-d"></div></div></div>
+          <div class="row" id="r-wx" data-s="idle"><span class="pill" id="r-wx-pill"></span><div><div class="t" id="r-wx-t"></div><div class="d" id="r-wx-d"></div></div></div>
           <div class="row" id="r-alt" data-s="idle"><span class="pill" id="r-alt-pill"></span><div><div class="t" id="r-alt-t"></div><div class="d" id="r-alt-d"></div>
             <div class="alt" style="margin-top:6px"><label for="alt-in" data-t="altLabel"></label><input id="alt-in" type="number" inputmode="numeric" min="0" max="500" step="5" value="90"><span data-t="m"></span></div></div></div>
         </div>
@@ -243,7 +244,12 @@ const T = {
   gpsBlocked:"المتصفح ما سمح بالموقع هنا. لو فاتح الصفحة داخل Claude، الموقع مقفول — اختر نقطة على الخريطة أو الصق الإحداثيات من قوقل ماب.",
   gpsWait:"جاري تحديد موقعك…",gpsLow:"دقة GPS ضعيفة (± {a} م). اطلع مكان مفتوح وانتظر شوي.",
   tapOn:"اضغط على الخريطة لاختيار نقطة",pasteBad:"ما قدرت أقرا الإحداثيات. مثال: 25.98, 51.25",
-  rulesH:"القواعد باختصار",insta:"تابعني على إنستقرام",lgSunrise:"اتجاه الشروق اليوم",lgSunset:"اتجاه الغروب اليوم",sunNow:"الشمس الحين",checkH:"قائمة قبل الطيران",checkReset:"ابدأ من جديد",checkDone:"كل شي جاهز. طيران موفق!",lgOuter:"الحد التقريبي للمنطقة (من خرائط الوزارة)",lgSafe:"المساحة الآمنة (100 م داخل الحد)",lgYou:"موقعك",
+  rulesH:"القواعد باختصار",wx:"الرياح والغبار",wx_idle:"بانتظار الموقع",wx_idle_d:"حدد موقعك عشان نجيب الرياح والغبار عنده.",wx_load:"جاري جلب الطقس…",
+  wx_ok:"الجو مناسب",wx_warn:"انتبه للرياح أو الغبار",wx_bad:"لا تطير: رياح أو غبار قوي",wx_na:"الطقس مو متوفر",
+  wx_na_d:"ما قدرنا نجيب بيانات الطقس. داخل Claude هالخاصية مقفولة وتشتغل بنسخة الموقع، أو جرّب بعد شوي.",
+  wx_d:"رياح {w} كم/س من {dir}، هبّات لين {g} كم/س، وعلى ارتفاع 80 م حوالي {w80} كم/س. الغبار {du} ميكروغرام/م³ والرؤية {vis}.",
+  wx_tip_ok:"",wx_tip_warn:"الدرونات الصغيرة تتعب فوق 28 كم/س، خلك قريب وواطي.",wx_tip_bad:"الهبّات أو الرياح فوق 38 كم/س، أو الغبار يقلل الرؤية بقوة.",
+  wx_src:"تقدير من نموذج طقس (Open-Meteo)، مو قياس بالموقع.",km:"كم",insta:"تابعني على إنستقرام",lgSunrise:"اتجاه الشروق اليوم",lgSunset:"اتجاه الغروب اليوم",sunNow:"الشمس الحين",checkH:"قائمة قبل الطيران",checkReset:"ابدأ من جديد",checkDone:"كل شي جاهز. طيران موفق!",lgOuter:"الحد التقريبي للمنطقة (من خرائط الوزارة)",lgSafe:"المساحة الآمنة (100 م داخل الحد)",lgYou:"موقعك",
   mapHint:"الحدود منقولة يدوياً من خرائط وزارة الداخلية وممكن تختلف بمئات الأمتار. تأكد دايماً من تطبيق مطراش.",
   shoot:"وش تصوّر",light:"أفضل إضاءة",season:"الموسم",caution:"تنبيه",gmaps:"افتح في قوقل ماب",onmap:"على الخريطة",
   sunrise:"شروق",sunset:"غروب",inSafe:"داخل المساحة الآمنة",nearEdge:"قريب من الحد",outside:"خارج المنطقة",checkSpot:"قريب من الحد أو خارجه — تحقق قبل ما تطير",
@@ -270,7 +276,12 @@ const T = {
   gpsBlocked:"The browser did not allow location here. Inside Claude, location is blocked, so pick a point on the map or paste coordinates from Google Maps.",
   gpsWait:"Finding your location…",gpsLow:"GPS accuracy is low (± {a} m). Move to open ground and wait a moment.",
   tapOn:"Tap the map to pick a point",pasteBad:"Couldn't read those coordinates. Example: 25.98, 51.25",
-  rulesH:"The rules in short",insta:"Follow on Instagram",lgSunrise:"Sunrise direction today",lgSunset:"Sunset direction today",sunNow:"Sun now",checkH:"Pre-flight checklist",checkReset:"Start over",checkDone:"All set. Have a good flight!",lgOuter:"Approximate zone edge (from the ministry maps)",lgSafe:"Safe area (100 m inside the edge)",lgYou:"You",
+  rulesH:"The rules in short",wx:"Wind and dust",wx_idle:"Waiting for location",wx_idle_d:"Set your location to get the wind and dust there.",wx_load:"Getting the weather…",
+  wx_ok:"Good conditions",wx_warn:"Watch the wind or dust",wx_bad:"Don't fly: strong wind or dust",wx_na:"Weather unavailable",
+  wx_na_d:"Couldn't get weather data. Inside Claude this is blocked and works on the website version; otherwise try again shortly.",
+  wx_d:"Wind {w} km/h from the {dir}, gusts to {g} km/h, and about {w80} km/h at 80 m. Dust {du} µg/m³, visibility {vis}.",
+  wx_tip_ok:"",wx_tip_warn:"Small drones struggle above 28 km/h, so keep it close and low.",wx_tip_bad:"Gusts or wind above 38 km/h, or dust cutting visibility badly.",
+  wx_src:"Estimated by a weather model (Open-Meteo), not measured on site.",km:"km",insta:"Follow on Instagram",lgSunrise:"Sunrise direction today",lgSunset:"Sunset direction today",sunNow:"Sun now",checkH:"Pre-flight checklist",checkReset:"Start over",checkDone:"All set. Have a good flight!",lgOuter:"Approximate zone edge (from the ministry maps)",lgSafe:"Safe area (100 m inside the edge)",lgYou:"You",
   mapHint:"The edges were traced from the Ministry of Interior maps and can be off by a few hundred metres. Always confirm in the Metrash app.",
   shoot:"What to shoot",light:"Best light",season:"Season",caution:"Caution",gmaps:"Open in Google Maps",onmap:"Show on map",
   sunrise:"Sunrise",sunset:"Sunset",inSafe:"Inside the safe area",nearEdge:"Near the edge",outside:"Outside the zone",checkSpot:"Near or outside the edge, check before flying",
@@ -316,6 +327,35 @@ function timeStatus(lat,lon,now=Date.now()){
   return {s:"bad",start:next[0],W};
 }
 
+/* ---------- wind & dust (Open-Meteo, no key) ---------- */
+let wx={state:"idle"}, wxAt=null, wxTime=0;
+const WX_WARN=28, WX_BAD=38;
+async function getJSON(u){const r=await fetch(u);if(!r.ok)throw new Error(r.status);const j=await r.json();if(j.error)throw new Error(j.reason||"error");return j;}
+async function loadWx(lat,lon){
+  if(wxAt&&Math.hypot((lat-wxAt[0])*111,(lon-wxAt[1])*100)<3&&Date.now()-wxTime<10*60e3&&wx.state==="ok")return;
+  wxAt=[lat,lon];wxTime=Date.now();wx={state:"loading"};render();
+  const q=`latitude=${lat.toFixed(3)}&longitude=${lon.toFixed(3)}&current=wind_speed_10m,wind_gusts_10m,wind_direction_10m,visibility&hourly=wind_speed_80m&wind_speed_unit=kmh&timezone=Asia%2FQatar&forecast_days=1`;
+  try{
+    let f;try{f=await getJSON("https://api.open-meteo.com/v1/forecast?"+q);}catch(e){f=await getJSON("https://api.open-meteo.com/v1/gfs?"+q);}
+    let a=null;try{a=await getJSON(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat.toFixed(3)}&longitude=${lon.toFixed(3)}&current=dust,pm10&timezone=Asia%2FQatar`);}catch(e){}
+    const c=f.current||{};let w80=null;
+    if(f.hourly&&f.hourly.time){const hr=String(c.time||"").slice(0,13);const i=f.hourly.time.findIndex(x=>x.slice(0,13)===hr);if(i>=0)w80=f.hourly.wind_speed_80m[i];}
+    wx={state:"ok",w:c.wind_speed_10m,g:c.wind_gusts_10m,dir:c.wind_direction_10m,vis:c.visibility,w80,dust:a&&a.current?a.current.dust:null};
+  }catch(e){wx={state:"na"};}
+  render();
+}
+function wxStatus(){
+  if(wx.state!=="ok")return null;
+  const wmax=Math.max(wx.g??0,wx.w80??0,wx.w??0);
+  let s="ok";
+  if(wmax>=WX_WARN)s="warn";
+  if(wmax>=WX_BAD)s="bad";
+  if(wx.dust!=null){if(wx.dust>=400)s="bad";else if(wx.dust>=150&&s==="ok")s="warn";}
+  if(wx.vis!=null){if(wx.vis<2000)s="bad";else if(wx.vis<5000&&s==="ok")s="warn";}
+  return s;
+}
+const nf=v=>v==null||isNaN(v)?"—":String(Math.round(v));
+
 /* ---------- state ---------- */
 let point=null, src=null, acc=null, tapMode=false;
 const QA_CENTER=[25.3,51.2];
@@ -336,13 +376,21 @@ function render(){
   if(ts.s==="ok")setRow("r-time","ok",t("time"),t("t_ok"),t("t_ok_d",{e:fmtT(ts.end),r:fmtDur(ts.r)})+" "+today);
   else if(ts.s==="warn")setRow("r-time","warn",t("time"),t("t_warn"),t("t_warn_d",{e:fmtT(ts.end),r:fmtDur(ts.r)})+" "+today);
   else setRow("r-time","bad",t("time"),t("t_bad"),t("t_bad_d",{s:fmtT(ts.start)})+" "+today);
+  // wind & dust
+  let ws=null;
+  if(!point)setRow("r-wx","idle",t("wx"),t("wx_idle"),t("wx_idle_d"));
+  else if(wx.state==="loading"||wx.state==="idle")setRow("r-wx","idle",t("wx"),t("wx_load"),"");
+  else if(wx.state==="na")setRow("r-wx","idle",t("wx"),t("wx_na"),t("wx_na_d"));
+  else{ws=wxStatus();const vis=wx.vis==null?"—":wx.vis>=10000?`${Math.round(wx.vis/1000)} ${t("km")}`:`${(wx.vis/1000).toFixed(1)} ${t("km")}`;
+    const d=t("wx_d",{w:nf(wx.w),dir:wx.dir==null?"—":T[LANG].dirs[Math.round(wx.dir/45)%8],g:nf(wx.g),w80:nf(wx.w80),du:nf(wx.dust),vis})+" "+(t("wx_tip_"+ws)?t("wx_tip_"+ws)+" ":"")+t("wx_src");
+    setRow("r-wx",ws,t("wx"),t("wx_"+ws),d);}
   // altitude
   const h=Number($("alt-in").value)||0;const lim=ALT_LIMIT[LANG];const safe=ALT_LIMIT.safe;
   const as=h<=safe?"ok":"warn";
   setRow("r-alt",as,t("alt"),as==="ok"?t("a_ok"):t("a_warn"),t(as==="ok"?"a_d_ok":"a_d_warn",{h,lim,safe}));
   // verdict
   const order={idle:1,ok:0,warn:2,bad:3};
-  let worst=[ps,ts.s,as].reduce((a,b)=>order[b]>order[a]?b:a,"ok");
+  let worst=[ps,ts.s,as,ws||"ok"].reduce((a,b)=>order[b]>order[a]?b:a,"ok");
   const v=$("verdict");
   if(!point){v.dataset.s="idle";$("v-big").textContent=t("idleBig");$("v-src").textContent="";}
   else{v.dataset.s=worst;$("v-big").textContent=worst==="ok"?t("v_ok"):worst==="warn"?t("v_warn"):t("v_bad");
@@ -393,7 +441,7 @@ function drawSpots(){for(const m of Object.values(spotMarkers))m.remove();
     mk.on("click",()=>{drawSun(s.lat,s.lon);const el=document.getElementById("spot-"+s.id);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});});
     spotMarkers[s.id]=mk;});}
 let you=null, youAcc=null;
-function placeYou(){if(!point)return;drawSun(point[0],point[1]);if(!you){you=L.circleMarker(point,{radius:8,color:"#fff",weight:3,fillColor:"#2f7df6",fillOpacity:1}).addTo(map);youAcc=L.circle(point,{radius:acc||0,color:"#2f7df6",weight:1,fillOpacity:.12,interactive:false}).addTo(map);}else{you.setLatLng(point);youAcc.setLatLng(point);}youAcc.setRadius(src==="gps"?(acc||0):0);}
+function placeYou(){if(!point)return;drawSun(point[0],point[1]);loadWx(point[0],point[1]);if(!you){you=L.circleMarker(point,{radius:8,color:"#fff",weight:3,fillColor:"#2f7df6",fillOpacity:1}).addTo(map);youAcc=L.circle(point,{radius:acc||0,color:"#2f7df6",weight:1,fillOpacity:.12,interactive:false}).addTo(map);}else{you.setLatLng(point);youAcc.setLatLng(point);}youAcc.setRadius(src==="gps"?(acc||0):0);}
 map.on("click",e=>{point=[e.latlng.lat,e.latlng.lng];src="tap";acc=null;stopGps();placeYou();render();if(tapMode){tapMode=false;$("btn-tap").textContent=t("tap");}});
 
 /* ---------- inputs ---------- */
