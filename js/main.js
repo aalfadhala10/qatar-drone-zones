@@ -13,6 +13,8 @@ import { drawSpotPins, placeYou } from "./map/markers.js";
 import { initLocation } from "./location.js";
 import { renderChecklist, initChecklist } from "./checklist.js";
 import { renderSpots, initSpots } from "./spots.js";
+import { renderQuiz, initQuiz } from "./quiz.js";
+import { StatusBanner } from "./components/status-banner.js";
 
 /** Everything that holds text: redrawn on a language change. */
 function renderText() {
@@ -25,6 +27,8 @@ function renderText() {
   translateStatic();
   $("rules-list").innerHTML = RULES[lang].map(r => `<li>${esc(r)}</li>`).join("");
   $("foot").innerHTML = FOOT[lang];
+  $("status-slot").innerHTML = StatusBanner();
+  renderQuiz();
   renderChecklist();
   renderSpots();
   relabelMap();
@@ -47,6 +51,7 @@ $("alt-in").addEventListener("input", renderVerdict);
 
 initLocation();
 initChecklist();
+initQuiz();
 initSpots();
 
 // 3. First render, then refresh the time check every 30 seconds.

@@ -1,0 +1,30 @@
+/* Status banner and the practice quiz. */
+.status {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px;
+  margin-top: var(--gap); padding: 10px 14px; border-radius: 12px;
+  border: 1px solid var(--line); background: var(--sand-1);
+}
+.status p { flex: 1 1 280px; }
+.status-pill { font-weight: 600; font-size: .85rem; padding: 2px 10px; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; }
+.status[data-s="ok"] { background: var(--ok-bg); } .status[data-s="ok"] .status-pill { color: var(--ok); }
+.status[data-s="warn"] { background: var(--warn-bg); } .status[data-s="warn"] .status-pill { color: var(--warn); }
+.status[data-s="bad"] { background: var(--bad-bg); } .status[data-s="bad"] .status-pill { color: var(--bad); }
+
+.quiz .prog { direction: ltr; unicode-bidi: isolate; font-family: var(--f-mono); font-size: .85rem; color: var(--ink-2); }
+#quiz-body { display: grid; gap: 10px; }
+.quiz .q { font-weight: 600; font-size: 1.02rem; }
+.opts { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.opt {
+  width: 100%; text-align: start; padding: 10px 12px; min-height: 44px; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer;
+}
+.opt:hover:not([disabled]) { border-color: var(--gulf); }
+.opt[disabled] { cursor: default; opacity: .75; }
+.opt.right { background: var(--ok-bg); border-color: var(--ok); opacity: 1; font-weight: 600; }
+.opt.wrong { background: var(--bad-bg); border-color: var(--bad); opacity: 1; }
+.fb { padding: 10px 12px; border-radius: 10px; background: var(--sand-1); font-size: .92rem; }
+.fb[data-ok="true"] b { color: var(--ok); }
+.fb[data-ok="false"] b { color: var(--bad); }
+.score { font-family: var(--f-display); font-size: 1.6rem; font-weight: 700; }
+.score[data-pass="true"] { color: var(--ok); }
+.score[data-pass="false"] { color: var(--warn); }

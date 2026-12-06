@@ -1,6 +1,7 @@
 // The verdict card: place, time, wind/dust and height rows, plus the overall answer.
 import { ZONES } from "../data/zones.js";
 import { ALT_LIMIT } from "../data/rules.js";
+import { STATUS } from "../data/status.js";
 import { state } from "./state.js";
 import { lang, t, dirName } from "./i18n.js";
 import { $, nf, fmtDist } from "./util.js";
@@ -62,7 +63,7 @@ function heightRow() {
 
 export function renderVerdict() {
   const [lat, lon] = state.point || QA_CENTER;
-  const results = [placeRow(lat, lon), timeRow(lat, lon), heightRow(), weatherRow() || "ok"];
+  const results = [placeRow(lat, lon), timeRow(lat, lon), heightRow(), weatherRow() || "ok", STATUS.level];
   const box = $("verdict");
   if (!state.point) {
     box.dataset.s = "idle";
@@ -72,7 +73,7 @@ export function renderVerdict() {
   }
   const worst = results.reduce((a, b) => (SEVERITY[b] > SEVERITY[a] ? b : a), "ok");
   box.dataset.s = worst;
-  $("v-big").textContent = t("v_" + worst);
+  $("v-big").textContent = STATUS.level === "bad" ? t("v_status_bad") : t("v_" + worst);
   $("v-src").textContent = state.src === "gps" ? t("src_gps", { a: Math.round(state.acc || 0) })
     : state.src === "tap" ? t("src_tap") : t("src_paste");
 }
