@@ -8,6 +8,7 @@ export function QuizPanel() {
     id: "quiz",
     cls: "quiz",
     titleKey: "quizH",
+    open: true,
     extra: `<span class="prog" id="quiz-prog"></span>`,
     body: `<div id="quiz-body"></div>`
   });
