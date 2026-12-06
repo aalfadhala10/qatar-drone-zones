@@ -9,6 +9,7 @@ const ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services";
 
 export let map = null;
 const zoneLabels = {};
+const zoneBounds = {};
 let townLayer = null;
 
 function addImagery() {
@@ -43,6 +44,7 @@ function addZones() {
       color: "#ff5a3c", weight: 2.5, dashArray: "7 6", fillColor: "#ff5a3c", fillOpacity: .06, interactive: false
     }).addTo(map);
     L.polygon(z.safe, { color: "#2fbf6b", weight: 1.5, fillColor: "#2fbf6b", fillOpacity: .22, interactive: false }).addTo(map);
+    zoneBounds[k] = outer.getBounds();
     zoneLabels[k] = L.tooltip({ permanent: true, direction: "center", className: "zlabel" })
       .setLatLng(outer.getBounds().getCenter()).setContent(z[lang]).addTo(map);
   }
@@ -71,6 +73,11 @@ export function relabelMap() {
       .bindTooltip(tw[lang], { permanent: true, direction: "right", offset: [4, 0], className: "townlabel" })
       .addTo(townLayer);
   }
+}
+
+/** Zoom the map to one zone. */
+export function fitZone(k) {
+  if (zoneBounds[k]) map.fitBounds(zoneBounds[k], { padding: [24, 24] });
 }
 
 /** Bring the map into view (on phones and tablets it can be off screen). */

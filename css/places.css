@@ -1,0 +1,55 @@
+/* Page tabs in the header, and the allowed-places page:
+   Phone:  title, zone tabs, map, then the zone's spots.
+   Tablet: title and tabs across, spots beside a sticky map.
+   Laptop: title, tabs and spots in the reading column, sticky map beside. */
+.nav { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; flex: none; background: var(--card); }
+.nav a {
+  padding: 7px 14px; min-height: 36px; display: inline-flex; align-items: center;
+  color: inherit; text-decoration: none; font-weight: 600; font-size: .92rem; white-space: nowrap;
+}
+.nav a + a { border-inline-start: 1px solid var(--line); }
+.nav a[aria-current="page"] { background: var(--ink); color: var(--sand-0); }
+.nav a:focus-visible, .ztab:focus-visible { outline: 2px solid var(--gulf); outline-offset: -2px; }
+
+.places-grid {
+  display: grid; gap: var(--gap); margin-top: var(--gap);
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "head" "tabs" "map" "list";
+}
+.places-head { grid-area: head; display: grid; gap: 4px; }
+.places-head h2 { margin: 0; }
+.zone-tabs { grid-area: tabs; display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: thin; }
+.places-grid #zones { grid-area: list; }
+
+.ztab {
+  flex: none; display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 14px; min-height: 40px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--card); color: inherit; text-decoration: none; font-weight: 600;
+}
+.ztab .count { font-family: var(--f-mono); font-size: .78rem; background: var(--sand-1); border-radius: 999px; padding: 0 7px; }
+.ztab[aria-selected="true"] { background: var(--ink); color: var(--sand-0); border-color: var(--ink); }
+.ztab[aria-selected="true"] .count { background: var(--sand-0); color: var(--ink); }
+
+@media (max-width: 699px) {
+  .nav { width: 100%; }
+  .nav a { flex: 1 1 0; justify-content: center; text-align: center; white-space: normal; line-height: 1.2; }
+}
+@media (min-width: 700px) and (max-width: 1099px) {
+  .places-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas: "head head" "tabs tabs" "list map";
+  }
+}
+@media (min-width: 1100px) {
+  .places-grid {
+    grid-template-columns: minmax(380px, 460px) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas: "head map" "tabs map" "list map";
+    column-gap: 22px;
+  }
+  .zone-tabs { flex-wrap: wrap; overflow: visible; }
+}
+@media (min-width: 1500px) {
+  .places-grid { grid-template-columns: minmax(420px, 520px) minmax(0, 1fr); }
+}

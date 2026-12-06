@@ -4,6 +4,7 @@ import { map } from "./base.js";
 import { drawSun } from "./sun.js";
 import { state } from "../state.js";
 import { lang } from "../i18n.js";
+import { focusSpot } from "../spots.js";
 
 const pins = {};
 
@@ -14,7 +15,7 @@ export function drawSpotPins() {
     const pin = L.marker([s.lat, s.lon], { icon, title: s[lang].name }).addTo(map);
     pin.on("click", () => {
       drawSun(s.lat, s.lon);
-      document.getElementById("spot-" + s.id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+      focusSpot(s.id);
     });
     pins[s.id] = pin;
   });

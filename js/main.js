@@ -12,7 +12,8 @@ import { drawSun, redrawSun } from "./map/sun.js";
 import { drawSpotPins, placeYou } from "./map/markers.js";
 import { initLocation } from "./location.js";
 import { renderChecklist, initChecklist } from "./checklist.js";
-import { renderSpots, initSpots } from "./spots.js";
+import { onRoute, initSpots } from "./spots.js";
+import { initRouter } from "./router.js";
 import { renderQuiz, initQuiz } from "./quiz.js";
 import { renderDroneSetting, initDroneSetting } from "./drone.js";
 import { renderPlanner, initPlanner } from "./planner.js";
@@ -36,7 +37,7 @@ function renderText() {
   renderPlanner();
   renderPwa();
   renderChecklist();
-  renderSpots();
+  onRoute();
   relabelMap();
   drawSpotPins();
   redrawSun();
@@ -52,6 +53,7 @@ on("point", p => { placeYou(); drawSun(p[0], p[1]); loadWx(p[0], p[1]); renderVe
 on("wx", renderVerdict);
 on("drone", () => { renderVerdict(); renderPlanner(); });
 on("tick", renderVerdict);
+on("route", onRoute);
 
 for (const l of ["ar", "en"]) $("lang-" + l).addEventListener("click", () => { setLang(l); emit("lang"); });
 $("alt-in").addEventListener("input", renderVerdict);
@@ -66,4 +68,5 @@ initSpots();
 
 // 3. First render, then refresh the time check every 30 seconds.
 emit("lang");
+initRouter();
 setInterval(() => emit("tick"), 30000);

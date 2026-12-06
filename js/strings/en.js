@@ -150,4 +150,8 @@ export default {
   offlineNote: "You're offline. The map, zones, hours and location still work; weather comes back with the connection.",
   install: "Install the app",
   iosInstall: "Install on iPhone: tap Share, then “Add to Home Screen”. It then works even without internet.",
+  navHome: "Home",
+  navPlaces: "Allowed flying places",
+  placesH: "Allowed flying places",
+  placesIntro: "Four zones set by the Ministry of Interior. Pick a zone to see its edges on the map and the places worth shooting there.",
 };

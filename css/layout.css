@@ -1,6 +1,7 @@
 /* Page layout for phone, tablet and laptop.
-   Phone  (< 700px):   one column: verdict, map, planner, checklist, quiz, rules, spots.
-   Tablet (700-1099):  verdict and panels beside the map, spots below in two columns.
+   Phone  (< 700px):   one column: verdict, map, planner, checklist, quiz, rules.
+   The allowed-places page uses the same breakpoints (see places.css).
+   Tablet (700-1099):  verdict and panels beside a sticky map.
    Laptop (>= 1100):   reading column beside a sticky full-height map. */
 .wrap {
   max-width: 1440px;
@@ -26,7 +27,7 @@
   gap: var(--gap);
   margin-top: var(--gap);
   grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: "verdict" "map" "plan" "check" "quiz" "rules" "zones";
+  grid-template-areas: "verdict" "map" "plan" "check" "quiz" "rules";
 }
 #verdict { grid-area: verdict; }
 .mapcol { grid-area: map; min-width: 0; }
@@ -34,7 +35,6 @@
 #quiz { grid-area: quiz; }
 #plan { grid-area: plan; }
 .rules { grid-area: rules; }
-#zones { grid-area: zones; }
 
 #map { height: min(58vh, 520px); min-height: 320px; }
 
@@ -55,14 +55,13 @@
 @media (min-width: 700px) and (max-width: 1099px) {
   .grid {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-rows: auto auto auto auto 1fr auto;
+    grid-template-rows: auto auto auto auto 1fr;
     grid-template-areas:
       "verdict map"
       "plan    map"
       "check   map"
       "quiz    map"
-      "rules   map"
-      "zones   zones";
+      "rules   map";
   }
   .mapcol { position: sticky; top: 12px; align-self: start; }
   #map { height: min(calc(100vh - 140px), 900px); min-height: 460px; }
@@ -72,14 +71,13 @@
 @media (min-width: 1100px) {
   .grid {
     grid-template-columns: minmax(380px, 460px) minmax(0, 1fr);
-    grid-template-rows: auto auto auto auto auto 1fr;
+    grid-template-rows: auto auto auto auto 1fr;
     grid-template-areas:
       "verdict map"
       "plan    map"
       "check   map"
       "quiz    map"
-      "rules   map"
-      "zones   map";
+      "rules   map";
     column-gap: 22px;
   }
   .mapcol { position: sticky; top: 12px; align-self: start; }

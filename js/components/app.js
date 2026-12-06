@@ -5,6 +5,7 @@ import { MapPanel } from "./map-panel.js";
 import { ChecklistPanel, RulesPanel } from "./panels.js";
 import { QuizPanel } from "./quiz-panel.js";
 import { PlannerPanel } from "./planner-panel.js";
+import { PlacesView } from "./places-view.js";
 
 export function App() {
   return `
@@ -12,15 +13,15 @@ export function App() {
     <div id="status-slot"></div>
     <p class="offline" id="offline" role="status" hidden></p>
     <p class="note install-hint" id="install-hint" hidden></p>
-    <main class="grid">
+    <main class="grid" id="view-home">
       ${VerdictCard()}
       ${MapPanel()}
       ${PlannerPanel()}
       ${ChecklistPanel()}
       ${QuizPanel()}
       ${RulesPanel()}
-      <div id="zones"></div>
     </main>
+    ${PlacesView()}
     <footer id="foot"></footer>`;
 }
 
