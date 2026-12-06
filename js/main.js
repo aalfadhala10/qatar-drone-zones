@@ -1,12 +1,13 @@
-// Entry point: wires the modules together.
+// Entry point: builds the page from components, starts the map, then wires the modules together.
 import { RULES } from "../data/rules.js";
 import { FOOT } from "../data/footer.js";
 import { state, on, emit } from "./state.js";
 import { lang, setLang, translateStatic } from "./i18n.js";
 import { $, esc } from "./util.js";
+import { mountApp } from "./components/app.js";
 import { loadWx } from "./weather.js";
 import { renderVerdict } from "./verdict.js";
-import { relabelMap } from "./map/base.js";
+import { initMap, relabelMap } from "./map/base.js";
 import { drawSun, redrawSun } from "./map/sun.js";
 import { drawSpotPins, placeYou } from "./map/markers.js";
 import { initLocation } from "./location.js";
@@ -31,6 +32,11 @@ function renderText() {
   redrawSun();
 }
 
+// 1. Build the page and start the map.
+mountApp($("app"));
+initMap("map").on("zoomend", redrawSun);
+
+// 2. Connect events.
 on("lang", () => { state.tapMode = false; renderText(); renderVerdict(); });
 on("point", p => { placeYou(); drawSun(p[0], p[1]); loadWx(p[0], p[1]); renderVerdict(); });
 on("wx", renderVerdict);
@@ -42,5 +48,7 @@ $("alt-in").addEventListener("input", renderVerdict);
 initLocation();
 initChecklist();
 initSpots();
+
+// 3. First render, then refresh the time check every 30 seconds.
 emit("lang");
 setInterval(() => emit("tick"), 30000);

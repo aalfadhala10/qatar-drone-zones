@@ -4,7 +4,7 @@ import { t } from "../i18n.js";
 import { destination } from "../geo.js";
 import { qaDay, sunTimes, fmtTime } from "../qatar-time.js";
 
-const layer = L.layerGroup().addTo(map);
+let layer = null;
 let at = null;
 
 function sunBearing(date, lat, lon) {
@@ -14,6 +14,7 @@ function sunBearing(date, lat, lon) {
 
 export function drawSun(lat, lon) {
   at = [lat, lon];
+  layer ||= L.layerGroup().addTo(map);
   layer.clearLayers();
   const st = sunTimes(qaDay(Date.now()), lat, lon);
   const len = Math.max(1200, 3500 * Math.pow(2, 13 - map.getZoom())); // keep lines visible at any zoom
@@ -40,5 +41,3 @@ export function drawSun(lat, lon) {
 
 /** Redraw at the last point (after zoom or a language change). */
 export function redrawSun() { if (at) drawSun(at[0], at[1]); }
-
-map.on("zoomend", redrawSun);

@@ -14,11 +14,12 @@ No build step: GitHub Pages serves the files as they are. Every file is kept und
 
 | Folder | What is in it |
 |---|---|
-| `index.html` | The page skeleton only (header, verdict card, map, checklist, rules). |
+| `index.html` | Loads the styles and scripts, with one empty `#app` box. The page itself is built by JS components. |
 | `css/` | `tokens.css` colours and fonts · `layout.css` phone / tablet / laptop layouts · `panels.css` verdict, buttons, checklist, rules · `spots.css` spot cards and share panel · `map.css` map and labels. |
-| `js/main.js` | Entry point that connects the modules. |
-| `js/` | `state.js` location and events · `i18n.js` + `strings/` Arabic and English text · `geo.js` inside-zone and distance maths · `qatar-time.js` flying hours · `weather.js` wind and dust · `verdict.js` the "can I fly?" card · `location.js` GPS, map tap, pasted coordinates · `checklist.js` · `spots.js` · `share.js` · `util.js`. |
-| `js/map/` | `base.js` map, imagery and zones · `sun.js` sunrise and sunset directions · `markers.js` spot pins and your position. |
+| `js/main.js` | Entry point: mounts the components, starts the map, connects the modules. |
+| `js/components/` | The page's building blocks, each a function that returns its HTML: `app.js` (puts the page together), `header.js`, `verdict-card.js`, `map-panel.js`, `panels.js` (checklist and rules), `fold.js` (reusable fold-out panel), `spot-card.js`, `share-panel.js`. Text uses `data-t` keys so switching language doesn't rebuild the page. |
+| `js/` | `state.js` location and events · `i18n.js` + `strings/` Arabic and English text · `geo.js` inside-zone and distance maths · `qatar-time.js` flying hours · `weather.js` wind and dust · `verdict.js` the "can I fly?" card · `location.js` GPS, map tap, pasted coordinates · `checklist.js` · `spots.js` and `share.js` (button behaviour) · `util.js`. |
+| `js/map/` | `base.js` map, imagery and zones (`initMap()`) · `sun.js` sunrise and sunset directions · `markers.js` spot pins and your position. |
 | `data/` | Content to edit: `zones.js`, `spots.js`, `checklist.js`, `rules.js`, `places.js`, `footer.js`, `imagery.js`. |
 | `vendor/` | Leaflet's stylesheet. Leaflet and SunCalc load from a CDN. |
 

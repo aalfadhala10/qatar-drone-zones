@@ -15,89 +15,9 @@
   <link rel="stylesheet" href="css/map.css">
 </head>
 <body>
+<!-- The page is built by js/components/ (see js/main.js). -->
 <div class="wrap" id="app" dir="rtl" lang="ar">
-
-  <header class="top">
-    <div>
-      <h1 data-t="title"></h1>
-      <p class="sub" data-t="subtitle"></p>
-    </div>
-    <div class="topr">
-      <a class="insta" href="https://www.instagram.com/al.fadala/" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
-        <span data-t="insta"></span> <bdi dir="ltr">@al.fadala</bdi>
-      </a>
-      <div class="lang" role="group" aria-label="Language">
-        <button type="button" id="lang-ar" aria-pressed="true">عربي</button>
-        <button type="button" id="lang-en" aria-pressed="false">English</button>
-      </div>
-    </div>
-  </header>
-
-  <main class="grid">
-    <!-- Verdict: can I fly here now? -->
-    <section class="verdict card" id="verdict" data-s="idle" aria-live="polite">
-      <div class="head">
-        <span class="dot"></span>
-        <div><div class="big" id="v-big"></div><div class="note" id="v-src"></div></div>
-      </div>
-      <div class="rows">
-        <div class="row" id="r-place" data-s="idle"><span class="pill" id="r-place-pill"></span><div><div class="t" id="r-place-t"></div><div class="d" id="r-place-d"></div></div></div>
-        <div class="row" id="r-time" data-s="idle"><span class="pill" id="r-time-pill"></span><div><div class="t" id="r-time-t"></div><div class="d" id="r-time-d"></div></div></div>
-        <div class="row" id="r-wx" data-s="idle"><span class="pill" id="r-wx-pill"></span><div><div class="t" id="r-wx-t"></div><div class="d" id="r-wx-d"></div></div></div>
-        <div class="row" id="r-alt" data-s="idle"><span class="pill" id="r-alt-pill"></span><div>
-          <div class="t" id="r-alt-t"></div><div class="d" id="r-alt-d"></div>
-          <div class="alt">
-            <label for="alt-in" data-t="altLabel"></label>
-            <input id="alt-in" type="number" inputmode="numeric" min="0" max="500" step="5" value="90">
-            <span data-t="m"></span>
-          </div>
-        </div></div>
-      </div>
-      <div class="actions">
-        <button class="btn primary" type="button" id="btn-gps" data-t="gps"></button>
-        <button class="btn" type="button" id="btn-tap" data-t="tap"></button>
-      </div>
-      <form class="paste" id="paste-form" autocomplete="off">
-        <input id="paste-in" type="text" data-tp="pastePh" aria-label="Coordinates">
-        <button class="btn" type="submit" data-t="check"></button>
-      </form>
-      <p class="note" id="gps-note" hidden></p>
-    </section>
-
-    <!-- Map -->
-    <div class="mapcol">
-      <div id="map" role="application" aria-label="Map"></div>
-      <div class="legend">
-        <span><i class="lg-out"></i><span data-t="lgOuter"></span></span>
-        <span><i class="lg-safe"></i><span data-t="lgSafe"></span></span>
-        <span><i class="lg-you"></i><span data-t="lgYou"></span></span>
-        <span><i class="lg-sr"></i><span data-t="lgSunrise"></span></span>
-        <span><i class="lg-ss"></i><span data-t="lgSunset"></span></span>
-      </div>
-      <p class="maphint" data-t="mapHint"></p>
-    </div>
-
-    <!-- Pre-flight checklist -->
-    <details class="check fold card" id="check">
-      <summary><h2 data-t="checkH"></h2><span class="prog" id="check-prog"></span><span class="chev" aria-hidden="true"></span></summary>
-      <div class="bar" aria-hidden="true"><i id="check-bar"></i></div>
-      <ul id="check-list"></ul>
-      <p class="done" id="check-done" hidden></p>
-      <div class="actions"><button class="btn" type="button" id="check-reset" data-t="checkReset"></button></div>
-    </details>
-
-    <!-- Rules -->
-    <details class="rules fold card">
-      <summary><h2 data-t="rulesH"></h2><span class="chev" aria-hidden="true"></span></summary>
-      <ul id="rules-list"></ul>
-    </details>
-
-    <!-- Zones and photo spots -->
-    <div id="zones"></div>
-  </main>
-
-  <footer id="foot"></footer>
+  <noscript><p>هالصفحة تحتاج JavaScript. This page needs JavaScript.</p></noscript>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
