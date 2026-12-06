@@ -1,0 +1,47 @@
+/* Colours, fonts and base element styles. Light by default, dark follows the system. */
+:root {
+  --sand-0: #f6f1e7; --sand-1: #ece3d2; --sand-2: #d9ccb3; --ink: #1f2a2c; --ink-2: #55605f;
+  --gulf: #0e6e72; --gulf-ink: #ffffff; --line: #cdbfa5; --card: #fffdf8;
+  --ok: #1f7a45; --ok-bg: #e3f2e8; --warn: #9a5b00; --warn-bg: #fbeccd; --bad: #b3261e; --bad-bg: #f8dfdc;
+  --ig: #b0177f; --zone-out: #e0442f; --zone-safe: #2fbf6b;
+  --f-display: "Readex Pro", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans Arabic", "Readex Pro", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --radius: 16px;
+  --gap: 16px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --sand-0: #141a1a; --sand-1: #1c2423; --sand-2: #2c3634; --ink: #ece6da; --ink-2: #a9a89f;
+    --gulf: #3fb3b0; --gulf-ink: #0b1414; --line: #334140; --card: #18201f;
+    --ok: #6fd49a; --ok-bg: #16301f; --warn: #f0b64e; --warn-bg: #33260c; --bad: #ff8a7e; --bad-bg: #3a1714;
+    --ig: #ff7ac6;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --sand-0: #141a1a; --sand-1: #1c2423; --sand-2: #2c3634; --ink: #ece6da; --ink-2: #a9a89f;
+  --gulf: #3fb3b0; --gulf-ink: #0b1414; --line: #334140; --card: #18201f;
+  --ok: #6fd49a; --ok-bg: #16301f; --warn: #f0b64e; --warn-bg: #33260c; --bad: #ff8a7e; --bad-bg: #3a1714;
+  --ig: #ff7ac6;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--sand-0); color: var(--ink); }
+body { font-family: var(--f-body); font-size: 15px; line-height: 1.6; -webkit-text-size-adjust: 100%; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; line-height: 1.25; margin: 0; }
+h1 { font-size: clamp(1.35rem, 1rem + 2vw, 2.1rem); font-weight: 700; }
+h2 { font-size: 1.2rem; font-weight: 600; }
+h3 { font-size: 1.05rem; font-weight: 600; }
+p { margin: 0; }
+a { color: var(--gulf); }
+button, input, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--gulf); outline-offset: 2px; }
+.mono { font-family: var(--f-mono); font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
+.note { font-size: .85rem; color: var(--ink-2); }
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}

@@ -1,0 +1,84 @@
+/* Page layout for phone, tablet and laptop.
+   Phone  (< 700px):   one column: verdict, map, checklist, rules, spots.
+   Tablet (700-1099):  verdict and panels beside the map, spots below in two columns.
+   Laptop (>= 1100):   reading column beside a sticky full-height map. */
+.wrap {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding-top: max(16px, env(safe-area-inset-top, 0px));
+  padding-bottom: max(40px, env(safe-area-inset-bottom, 0px));
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* Header */
+.top {
+  display: flex; flex-wrap: wrap; gap: 12px;
+  align-items: flex-end; justify-content: space-between;
+  padding-block: 4px 14px; border-bottom: 1px solid var(--line);
+}
+.top .sub { color: var(--ink-2); max-width: 62ch; margin-top: 4px; }
+.topr { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+/* Grid areas: every section is a direct child of .grid */
+.grid {
+  display: grid;
+  gap: var(--gap);
+  margin-top: var(--gap);
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "verdict" "map" "check" "rules" "zones";
+}
+#verdict { grid-area: verdict; }
+.mapcol { grid-area: map; min-width: 0; }
+#check { grid-area: check; }
+.rules { grid-area: rules; }
+#zones { grid-area: zones; }
+
+#map { height: min(58vh, 520px); min-height: 320px; }
+
+/* Phone */
+@media (max-width: 699px) {
+  :root { --gap: 14px; }
+  .top { align-items: flex-start; }
+  .topr { width: 100%; justify-content: space-between; }
+  .actions .btn { flex: 1 1 auto; justify-content: center; }
+  .paste { flex-direction: column; }
+}
+/* Phone held sideways: let the map use the screen */
+@media (max-height: 520px) and (orientation: landscape) {
+  #map { height: 82vh; min-height: 240px; }
+}
+
+/* Tablet */
+@media (min-width: 700px) and (max-width: 1099px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr auto;
+    grid-template-areas:
+      "verdict map"
+      "check   map"
+      "rules   map"
+      "zones   zones";
+  }
+  .mapcol { display: flex; flex-direction: column; }
+  #map { flex: 1; height: auto; min-height: 460px; }
+}
+
+/* Laptop and desktop */
+@media (min-width: 1100px) {
+  .grid {
+    grid-template-columns: minmax(380px, 460px) minmax(0, 1fr);
+    grid-template-rows: auto auto auto 1fr;
+    grid-template-areas:
+      "verdict map"
+      "check   map"
+      "rules   map"
+      "zones   map";
+    column-gap: 22px;
+  }
+  .mapcol { position: sticky; top: 12px; align-self: start; }
+  #map { height: calc(100vh - 92px); min-height: 520px; }
+}
+@media (min-width: 1500px) {
+  .grid { grid-template-columns: minmax(420px, 520px) minmax(0, 1fr); }
+}

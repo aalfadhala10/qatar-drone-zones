@@ -1,0 +1,42 @@
+/* Zone sections and the photo-spot cards (with the share panel). */
+#zones { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+.zone { display: grid; gap: 10px; }
+.zone > header {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 10px;
+  border-bottom: 2px solid var(--ink); padding-bottom: 4px;
+}
+.zone > header .km { font-family: var(--f-mono); font-size: .85rem; color: var(--ink-2); }
+.zone .zdesc { color: var(--ink-2); font-size: .92rem; }
+
+/* Cards fill as many ~320px columns as fit: one in the laptop sidebar and on phones, two on tablets. */
+.spots { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); align-items: start; }
+
+.spot { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: grid; min-width: 0; }
+.spot figure { margin: 0; position: relative; aspect-ratio: 16 / 9; background: var(--sand-2); }
+.spot figure img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.spot figcaption {
+  position: absolute; inset: auto 0 0 0; font-size: .68rem; padding: 3px 8px;
+  background: rgba(0, 0, 0, .55); color: #fff; direction: ltr; text-align: left;
+}
+.spot .body { padding: 12px 14px; display: grid; gap: 8px; min-width: 0; }
+.num { font-family: var(--f-mono); font-weight: 500; font-size: .8rem; background: var(--ink); color: var(--sand-0); border-radius: 6px; padding: 1px 7px; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font-size: .75rem; padding: 2px 8px; border-radius: 999px; background: var(--sand-1); border: 1px solid var(--line); }
+.tag.sr { background: #fde7c8; color: #6b3d00; border-color: #f1c98c; }
+.tag.ss { background: #f9d6cc; color: #6d2311; border-color: #ecab98; }
+.tag.st-ok { color: var(--ok); }
+.tag.st-warn { color: var(--warn); }
+.tag.st-bad { color: var(--bad); }
+
+dl.kv { margin: 0; display: grid; gap: 6px; }
+dl.kv div { display: grid; }
+dl.kv dt { font-size: .75rem; letter-spacing: .04em; color: var(--ink-2); font-weight: 600; }
+dl.kv dd { margin: 0; }
+.caution { border-inline-start: 3px solid var(--warn); padding-inline-start: 10px; }
+
+.share { border-top: 1px dashed var(--line); padding-top: 10px; display: grid; gap: 8px; }
+.share textarea {
+  width: 100%; min-height: 64px; resize: vertical; border: 1px solid var(--line); border-radius: 10px;
+  padding: 8px 10px; background: var(--sand-0); color: var(--ink); font-size: .9rem;
+}

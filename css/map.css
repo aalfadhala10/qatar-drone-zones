@@ -1,0 +1,30 @@
+/* The map, its legend and the labels drawn on it. */
+#map { border-radius: 14px; border: 1px solid var(--line); background: #0f2a33; }
+.leaflet-container { direction: ltr; font-family: var(--f-body); }
+.maphint { font-size: .85rem; color: var(--ink-2); margin-top: 6px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .85rem; margin-top: 6px; color: var(--ink-2); }
+.legend i { display: inline-block; width: 18px; height: 10px; border-radius: 2px; vertical-align: middle; margin-inline-end: 6px; }
+.legend .lg-out { border: 2px dashed var(--zone-out); }
+.legend .lg-safe { background: var(--zone-safe); opacity: .6; }
+.legend .lg-you { background: #2f7df6; border-radius: 50%; width: 10px; }
+.legend .lg-sr { background: #ffb020; height: 4px; }
+.legend .lg-ss { background: #ff5f8a; height: 4px; }
+
+.spotpin {
+  background: var(--ink); color: var(--sand-0); border: 2px solid #fff; border-radius: 50%;
+  width: 26px; height: 26px; display: grid; place-items: center;
+  font: 600 12px/1 var(--f-mono); box-shadow: 0 1px 4px rgba(0, 0, 0, .5);
+}
+.zlabel, .sunlabel { color: #fff; border: 0; border-radius: 6px; box-shadow: none; }
+.zlabel { background: rgba(20, 26, 26, .78); padding: 2px 8px; font: 600 12px var(--f-display); }
+.sunlabel { background: rgba(20, 26, 26, .82); padding: 2px 7px; font: 600 11px var(--f-body); white-space: nowrap; }
+.townlabel {
+  background: transparent; border: 0; box-shadow: none; padding: 0; color: #fff;
+  font: 500 11px var(--f-body); text-shadow: 0 1px 3px #000, 0 0 2px #000;
+}
+.zlabel::before, .sunlabel::before, .townlabel::before { display: none; }
+
+/* Bigger zoom buttons for fingers */
+@media (pointer: coarse) {
+  .leaflet-touch .leaflet-bar a { width: 36px; height: 36px; line-height: 36px; }
+}
